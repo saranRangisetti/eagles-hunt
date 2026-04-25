@@ -21,6 +21,8 @@ importers:
         specifier: 5.7.2
         version: 5.7.2
 
+  packages/config: {}
+
 packages:
 
   '@biomejs/biome@1.9.4':

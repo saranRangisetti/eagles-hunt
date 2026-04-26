@@ -1,0 +1,4 @@
+{
+  "extends": "@eh/config/tsconfig.node.json",
+  "include": ["src/**/*.ts"]
+}

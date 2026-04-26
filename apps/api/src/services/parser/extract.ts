@@ -1,6 +1,34 @@
+import { createRequire } from 'node:module';
+// Side-effect import: primes vite's ESM module runner so that the CJS bridge
+// (pdf-loader.cjs) can load pdf-parse/pdf.js correctly when running under vitest.
+// Without at least one pure-ESM module processed through vite's runner first,
+// pdf.js's webpack bootstrap mis-handles flate streams and throws InvalidPDFException.
+import 'nanoid';
 import type { ExtractedText } from './types';
 
 export type Format = 'pdf' | 'docx';
+
+// Load the CJS bridge module using createRequire from the test/caller's URL context.
+// pdf-loader.cjs is intentionally a CommonJS file (not TypeScript/ESM) so that
+// vite's SSR module transform does not process it. This ensures that pdf-parse
+// and its bundled pdf.js webpack bootstrap initialize in a clean CJS context,
+// unaffected by the vite SSR transform that alters the module environment when
+// pure-ESM packages (nanoid via entries.ts) are in the import graph.
+// Lazily loaded on first call to avoid module-level createRequire issues in vite SSR context.
+// The .cjs bridge file uses native Node.js require() so that pdf-parse/pdf.js are loaded
+// outside vite's patched module system.
+let pdfLoader: {
+  parsePdf: (buf: Buffer) => Promise<{ text: string }>;
+  extractDocx: (opts: { buffer: Buffer }) => Promise<{ value: string }>;
+} | null = null;
+
+function getPdfLoader() {
+  if (!pdfLoader) {
+    const _require = createRequire(import.meta.url);
+    pdfLoader = _require('./pdf-loader.cjs') as typeof pdfLoader;
+  }
+  return pdfLoader!;
+}
 
 export function detectFormat(bytes: Uint8Array): Format | null {
   if (bytes.length < 4) return null;
@@ -20,28 +48,18 @@ export function detectFormat(bytes: Uint8Array): Format | null {
 export async function extractText(bytes: Uint8Array, format: Format): Promise<ExtractedText> {
   let raw: string;
 
+  const buf = Buffer.from(bytes);
   if (format === 'pdf') {
-    // Import from the lib file directly to avoid pdf-parse's debug-mode side effect:
-    // the index.js checks `!module.parent` which can be true in ESM contexts, causing
-    // it to try to open './test/data/05-versions-space.pdf' at import time.
-    // @ts-expect-error – no types for the internal lib path; we cast below
-    const pdfParse = (await import('pdf-parse/lib/pdf-parse.js')).default as (
-      buf: Buffer,
-    ) => Promise<{ text: string }>;
-    const buf = Buffer.from(bytes);
-    const result = await pdfParse(buf);
+    const result = await getPdfLoader().parsePdf(buf);
     raw = result.text;
   } else {
-    // mammoth: CJS module, use dynamic import for the same reason
-    const mammoth = (await import('mammoth')).default;
-    const buf = Buffer.from(bytes);
-    const result = await mammoth.extractRawText({ buffer: buf });
+    const result = await getPdfLoader().extractDocx({ buffer: buf });
     raw = result.value;
   }
 
   const normalized = raw
     .replace(/\r\n/g, '\n')
-    .replace(/ /g, ' ')
+    .replace(/ /g, ' ')
     .replace(/[\t ]+/g, ' ')
     .trim();
 

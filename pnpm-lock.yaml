@@ -26,6 +26,9 @@ importers:
       '@eh/schema':
         specifier: workspace:*
         version: link:../../packages/schema
+      '@eh/templates':
+        specifier: workspace:*
+        version: link:../../packages/templates
       '@fastify/cors':
         specifier: 10.0.1
         version: 10.0.1

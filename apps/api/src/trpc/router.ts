@@ -1,11 +1,9 @@
 import { z } from 'zod';
-import { protectedProcedure, publicProcedure, router } from './trpc.js';
+import { exportRouter } from './routers/export';
+import { publicProcedure, router } from './trpc';
 
 export const appRouter = router({
-  whoami: protectedProcedure.query(({ ctx }) => ({
-    userId: ctx.userId,
-    email: ctx.email,
-  })),
+  export: exportRouter,
   ping: publicProcedure
     .input(z.object({ msg: z.string().optional() }).optional())
     .query(({ input }) => ({ pong: input?.msg ?? 'pong', at: Date.now() })),

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { exportRouter } from './routers/export';
+import { importRouter } from './routers/import';
 import { profileRouter } from './routers/profile';
 import { resumeRouter } from './routers/resume';
 import { publicProcedure, router } from './trpc';
@@ -7,6 +8,7 @@ import { publicProcedure, router } from './trpc';
 export const appRouter = router({
   profile: profileRouter,
   resume: resumeRouter,
+  import: importRouter,
   export: exportRouter,
   ping: publicProcedure
     .input(z.object({ msg: z.string().optional() }).optional())

@@ -18,6 +18,7 @@ const t = initTRPC.context<Context>().create({
 
 export const router = t.router;
 export const publicProcedure = t.procedure;
+export const createCallerFactory = t.createCallerFactory;
 
 const authMiddleware = t.middleware(({ ctx, next }) => {
   if (!ctx.userId) {

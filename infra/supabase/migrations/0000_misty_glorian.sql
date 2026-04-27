@@ -1,7 +1,5 @@
-CREATE TABLE "auth"."users" (
-	"id" uuid PRIMARY KEY NOT NULL
-);
---> statement-breakpoint
+-- Note: "auth"."users" is managed by Supabase Auth — do NOT create here.
+-- Foreign keys below reference the existing Supabase-managed table.
 CREATE TABLE "import_jobs" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,

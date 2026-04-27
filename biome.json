@@ -3,7 +3,16 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
-    "ignore": ["dist", "build", ".turbo", "node_modules", "coverage", "*.generated.*"]
+    "ignore": [
+      "dist",
+      "build",
+      ".turbo",
+      "node_modules",
+      "coverage",
+      "*.generated.*",
+      "*.gen.ts",
+      "*.gen.tsx"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -1,11 +1,32 @@
+import * as Sentry from '@sentry/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
+import posthog from 'posthog-js';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useAuth } from './lib/auth';
 import { createTrpcClient, trpc } from './lib/trpc';
 import { router } from './router';
 import './styles.css';
+
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
+if (sentryDsn) {
+  Sentry.init({
+    dsn: sentryDsn,
+    integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
+    tracesSampleRate: 0.1,
+    replaysSessionSampleRate: 0.0,
+    replaysOnErrorSampleRate: 1.0,
+  });
+}
+
+const posthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
+if (posthogKey) {
+  posthog.init(posthogKey, {
+    api_host: 'https://us.i.posthog.com',
+    capture_pageview: true,
+  });
+}
 
 function App() {
   const init = useAuth((s) => s.init);

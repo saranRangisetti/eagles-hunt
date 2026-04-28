@@ -1,11 +1,20 @@
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 import sensible from '@fastify/sensible';
+import * as Sentry from '@sentry/node';
 import { fastifyTRPCPlugin } from '@trpc/server/adapters/fastify';
 import Fastify from 'fastify';
 import { env } from './env.js';
 import { createContext } from './trpc/context.js';
 import { appRouter } from './trpc/router.js';
+
+if (env.SENTRY_DSN) {
+  Sentry.init({
+    dsn: env.SENTRY_DSN,
+    environment: env.NODE_ENV,
+    tracesSampleRate: 0.1,
+  });
+}
 
 async function main() {
   const logger: { level: typeof env.LOG_LEVEL; transport?: { target: string } } = {
@@ -51,6 +60,9 @@ async function main() {
           },
           'tRPC error',
         );
+        if (env.SENTRY_DSN) {
+          Sentry.captureException(error, { tags: { path }, extra: { reqId: ctx?.reqId } });
+        }
       },
     },
   });

@@ -14,16 +14,18 @@ function AppLayout() {
   const user = useAuth((s) => s.user);
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between p-4">
-          <Link to="/dashboard" className="font-bold">
+      <header className="border-b border-[var(--rule)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-12">
+          <Link to="/dashboard" className="font-display text-lg italic">
             Eagles Hunt
           </Link>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="text-zinc-600">{user?.email}</span>
+          <div className="flex items-center gap-6 text-sm">
+            <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+              {user?.email}
+            </span>
             <button
               type="button"
-              className="rounded border px-3 py-1"
+              className="link-underline"
               onClick={async () => {
                 await supabase.auth.signOut();
                 window.location.assign('/');

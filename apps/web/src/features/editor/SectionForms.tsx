@@ -14,7 +14,7 @@ interface Props {
 
 export function SectionForms({ register, control, setValue, watch }: Props) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-0">
       <ContactSection register={register} />
       <SummarySection register={register} />
       <ExperienceSection register={register} control={control} setValue={setValue} watch={watch} />
@@ -28,39 +28,25 @@ export function SectionForms({ register, control, setValue, watch }: Props) {
 
 function ContactSection({ register }: { register: UseFormRegister<FormValues> }) {
   return (
-    <fieldset className="space-y-2">
-      <legend className="text-lg font-semibold">Contact</legend>
-      <input
-        className="w-full rounded border px-3 py-2"
-        placeholder="Full name"
-        {...register('contact.fullName')}
-      />
-      <input
-        className="w-full rounded border px-3 py-2"
-        placeholder="Email"
-        {...register('contact.email')}
-      />
-      <input
-        className="w-full rounded border px-3 py-2"
-        placeholder="Phone"
-        {...register('contact.phone')}
-      />
-      <input
-        className="w-full rounded border px-3 py-2"
-        placeholder="Location"
-        {...register('contact.location')}
-      />
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <legend className="font-display text-2xl mb-4">Contact</legend>
+      <div className="grid grid-cols-2 gap-6">
+        <input className="field" placeholder="Full name" {...register('contact.fullName')} />
+        <input className="field" placeholder="Email" {...register('contact.email')} />
+        <input className="field" placeholder="Phone" {...register('contact.phone')} />
+        <input className="field" placeholder="Location" {...register('contact.location')} />
+      </div>
     </fieldset>
   );
 }
 
 function SummarySection({ register }: { register: UseFormRegister<FormValues> }) {
   return (
-    <fieldset>
-      <legend className="text-lg font-semibold">Summary</legend>
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <legend className="font-display text-2xl mb-4">Summary</legend>
       <textarea
         rows={4}
-        className="w-full rounded border px-3 py-2"
+        className="field"
         placeholder="A short professional summary…"
         {...register('summary')}
       />
@@ -81,12 +67,12 @@ function ExperienceSection({
 }) {
   const { fields, append, remove } = useFieldArray({ control, name: 'experience' });
   return (
-    <fieldset>
-      <div className="flex items-center justify-between">
-        <legend className="text-lg font-semibold">Experience</legend>
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <legend className="font-display text-2xl">Experience</legend>
         <button
           type="button"
-          className="text-sm text-blue-700 underline"
+          className="link-underline text-sm"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -98,30 +84,28 @@ function ExperienceSection({
             })
           }
         >
-          Add role
+          + Add role
         </button>
       </div>
-      <div className="mt-3 space-y-4">
+      <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-2 rounded border p-3">
-            <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="Title"
-              {...register(`experience.${i}.title`)}
-            />
-            <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="Company"
-              {...register(`experience.${i}.company`)}
-            />
-            <div className="flex gap-2">
+          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+            <div className="grid grid-cols-2 gap-6">
+              <input className="field" placeholder="Title" {...register(`experience.${i}.title`)} />
               <input
-                className="flex-1 rounded border px-3 py-2"
+                className="field"
+                placeholder="Company"
+                {...register(`experience.${i}.company`)}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-6">
+              <input
+                className="field"
                 placeholder="Start (YYYY-MM)"
                 {...register(`experience.${i}.startDate`)}
               />
               <input
-                className="flex-1 rounded border px-3 py-2"
+                className="field"
                 placeholder="End (YYYY-MM, blank = present)"
                 {...register(`experience.${i}.endDate`, {
                   setValueAs: (v: unknown) => (v === '' ? null : v),
@@ -129,7 +113,11 @@ function ExperienceSection({
               />
             </div>
             <BulletEditor index={i} setValue={setValue} watch={watch} />
-            <button type="button" className="text-sm text-red-600" onClick={() => remove(i)}>
+            <button
+              type="button"
+              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              onClick={() => remove(i)}
+            >
               Remove role
             </button>
           </div>
@@ -181,22 +169,26 @@ function BulletEditor({
   };
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-2">
       {bullets.map((b, j) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: stable index for primitive list
-        <div key={j} className="flex gap-2">
+        <div key={j} className="flex gap-3 items-center">
           <input
-            className="flex-1 rounded border px-3 py-2"
+            className="field flex-1"
             placeholder="Bullet"
             value={b}
             onChange={(e) => updateBullet(j, e.target.value)}
           />
-          <button type="button" className="text-red-600" onClick={() => removeBullet(j)}>
+          <button
+            type="button"
+            className="text-[var(--terracotta)] hover:text-[var(--ink)]"
+            onClick={() => removeBullet(j)}
+          >
             ×
           </button>
         </div>
       ))}
-      <button type="button" className="text-sm text-blue-700 underline" onClick={addBullet}>
+      <button type="button" className="link-underline text-sm" onClick={addBullet}>
         + Bullet
       </button>
     </div>
@@ -212,12 +204,12 @@ function EducationSection({
 }) {
   const { fields, append, remove } = useFieldArray({ control, name: 'education' });
   return (
-    <fieldset>
-      <div className="flex items-center justify-between">
-        <legend className="text-lg font-semibold">Education</legend>
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <legend className="font-display text-2xl">Education</legend>
         <button
           type="button"
-          className="text-sm text-blue-700 underline"
+          className="link-underline text-sm"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -228,42 +220,48 @@ function EducationSection({
             })
           }
         >
-          Add education
+          + Add education
         </button>
       </div>
-      <div className="mt-3 space-y-3">
+      <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-2 rounded border p-3">
+          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+            <div className="grid grid-cols-2 gap-6">
+              <input
+                className="field"
+                placeholder="School"
+                {...register(`education.${i}.school`)}
+              />
+              <input
+                className="field"
+                placeholder="Degree"
+                {...register(`education.${i}.degree`)}
+              />
+            </div>
             <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="School"
-              {...register(`education.${i}.school`)}
-            />
-            <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="Degree"
-              {...register(`education.${i}.degree`)}
-            />
-            <input
-              className="w-full rounded border px-3 py-2"
+              className="field"
               placeholder="Field (optional)"
               {...register(`education.${i}.field`)}
             />
-            <div className="flex gap-2">
+            <div className="grid grid-cols-2 gap-6">
               <input
-                className="flex-1 rounded border px-3 py-2"
+                className="field"
                 placeholder="Start"
                 {...register(`education.${i}.startDate`)}
               />
               <input
-                className="flex-1 rounded border px-3 py-2"
+                className="field"
                 placeholder="End"
                 {...register(`education.${i}.endDate`, {
                   setValueAs: (v: unknown) => (v === '' ? null : v),
                 })}
               />
             </div>
-            <button type="button" className="text-sm text-red-600" onClick={() => remove(i)}>
+            <button
+              type="button"
+              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              onClick={() => remove(i)}
+            >
               Remove
             </button>
           </div>
@@ -300,23 +298,27 @@ function SkillsSection({
   };
 
   return (
-    <fieldset>
-      <div className="flex items-center justify-between">
-        <legend className="text-lg font-semibold">Skills</legend>
-        <button type="button" className="text-sm text-blue-700 underline" onClick={addSkill}>
-          Add skill
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <legend className="font-display text-2xl">Skills</legend>
+        <button type="button" className="link-underline text-sm" onClick={addSkill}>
+          + Add skill
         </button>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-4">
         {skills.map((s, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: stable index for primitive list
-          <div key={i} className="flex gap-2">
+          <div key={i} className="flex gap-2 items-center">
             <input
-              className="flex-1 rounded border px-3 py-2"
+              className="field flex-1"
               value={s}
               onChange={(e) => updateSkill(i, e.target.value)}
             />
-            <button type="button" className="text-red-600" onClick={() => removeSkill(i)}>
+            <button
+              type="button"
+              className="text-[var(--terracotta)] hover:text-[var(--ink)]"
+              onClick={() => removeSkill(i)}
+            >
               ×
             </button>
           </div>
@@ -335,37 +337,39 @@ function ProjectsSection({
 }) {
   const { fields, append, remove } = useFieldArray({ control, name: 'projects' });
   return (
-    <fieldset>
-      <div className="flex items-center justify-between">
-        <legend className="text-lg font-semibold">Projects</legend>
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <legend className="font-display text-2xl">Projects</legend>
         <button
           type="button"
-          className="text-sm text-blue-700 underline"
+          className="link-underline text-sm"
           onClick={() => append({ id: nanoid(10), name: '', description: '', bullets: [] })}
         >
-          Add project
+          + Add project
         </button>
       </div>
-      <div className="mt-3 space-y-3">
+      <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-2 rounded border p-3">
-            <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="Name"
-              {...register(`projects.${i}.name`)}
-            />
-            <input
-              className="w-full rounded border px-3 py-2"
-              placeholder="URL (optional)"
-              {...register(`projects.${i}.url`)}
-            />
+          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+            <div className="grid grid-cols-2 gap-6">
+              <input className="field" placeholder="Name" {...register(`projects.${i}.name`)} />
+              <input
+                className="field"
+                placeholder="URL (optional)"
+                {...register(`projects.${i}.url`)}
+              />
+            </div>
             <textarea
-              className="w-full rounded border px-3 py-2"
+              className="field"
               rows={2}
               placeholder="Description"
               {...register(`projects.${i}.description`)}
             />
-            <button type="button" className="text-sm text-red-600" onClick={() => remove(i)}>
+            <button
+              type="button"
+              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              onClick={() => remove(i)}
+            >
               Remove
             </button>
           </div>
@@ -384,36 +388,36 @@ function CertificationsSection({
 }) {
   const { fields, append, remove } = useFieldArray({ control, name: 'certifications' });
   return (
-    <fieldset>
-      <div className="flex items-center justify-between">
-        <legend className="text-lg font-semibold">Certifications</legend>
+    <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <legend className="font-display text-2xl">Certifications</legend>
         <button
           type="button"
-          className="text-sm text-blue-700 underline"
+          className="link-underline text-sm"
           onClick={() => append({ id: nanoid(10), name: '', issuer: '', date: '2024-01' })}
         >
-          Add certification
+          + Add certification
         </button>
       </div>
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-4">
         {fields.map((f, i) => (
-          <div key={f.id} className="flex gap-2">
+          <div key={f.id} className="grid grid-cols-[1fr_1fr_auto_auto] gap-4 items-end">
+            <input className="field" placeholder="Name" {...register(`certifications.${i}.name`)} />
             <input
-              className="flex-1 rounded border px-3 py-2"
-              placeholder="Name"
-              {...register(`certifications.${i}.name`)}
-            />
-            <input
-              className="flex-1 rounded border px-3 py-2"
+              className="field"
               placeholder="Issuer"
               {...register(`certifications.${i}.issuer`)}
             />
             <input
-              className="w-32 rounded border px-3 py-2"
+              className="field w-28"
               placeholder="YYYY-MM"
               {...register(`certifications.${i}.date`)}
             />
-            <button type="button" className="text-red-600" onClick={() => remove(i)}>
+            <button
+              type="button"
+              className="text-[var(--terracotta)] hover:text-[var(--ink)] pb-2"
+              onClick={() => remove(i)}
+            >
               ×
             </button>
           </div>

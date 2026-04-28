@@ -23,7 +23,7 @@ test('signup → import → editor populated → export', async ({ page }) => {
   await page.goto('/signup');
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('test-password-1234');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: /Create account/ }).click();
   await page.waitForURL(/\/dashboard$/, { timeout: 10_000 });
   console.log(`T+${Date.now() - t0}ms: on dashboard`);
 

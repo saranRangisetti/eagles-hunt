@@ -77,44 +77,78 @@ const SAMPLE: ResumeContent = {
 export const Route = createFileRoute('/demo')({
   component: function Demo() {
     return (
-      <div className="min-h-screen bg-zinc-100">
-        <header className="border-b bg-white px-8 py-4">
-          <div className="mx-auto flex max-w-7xl items-center justify-between">
-            <Link to="/" className="font-bold">
-              ← Eagles Hunt
-            </Link>
-            <p className="text-sm text-zinc-600">Template preview · Sample data</p>
-          </div>
-        </header>
-        <main className="mx-auto max-w-7xl p-8">
-          <h1 className="mb-2 text-2xl font-bold">Resume templates</h1>
-          <p className="mb-6 text-zinc-600">
-            Below are the two templates that ship with V1, rendered with sample resume data. These
-            are the same React components used to render the live editor preview AND the exported
-            PDF — so what you see is what you get.
-          </p>
+      <>
+        <div className="grain" aria-hidden="true" />
+        <main className="relative z-10 min-h-screen">
+          <header className="border-b border-[var(--rule)]">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-12">
+              <Link to="/" className="font-display text-lg italic">
+                ← Eagles Hunt
+              </Link>
+              <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+                Templates · Sample data
+              </p>
+            </div>
+          </header>
 
-          <div className="grid gap-8 lg:grid-cols-2">
-            <section>
-              <h2 className="mb-3 text-lg font-semibold">Modern</h2>
-              <div className="overflow-hidden rounded-lg border bg-white shadow-sm">
-                <div className="origin-top scale-[0.65] [transform-origin:top_left]">
-                  <ModernTemplate content={SAMPLE} />
-                </div>
-              </div>
-            </section>
+          <section className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
+            <p className="eyebrow mb-3">§ Templates</p>
+            <h1 className="font-display text-balance text-5xl font-medium leading-tight md:text-6xl">
+              Two templates, written <em className="text-[var(--terracotta)]">by hand.</em>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink)]/80">
+              These are the same React components used to render the live editor preview AND the
+              exported PDF. What you see is what you get.
+            </p>
 
-            <section>
-              <h2 className="mb-3 text-lg font-semibold">Classic</h2>
-              <div className="overflow-hidden rounded-lg border bg-white shadow-sm">
-                <div className="origin-top scale-[0.65] [transform-origin:top_left]">
-                  <ClassicTemplate content={SAMPLE} />
+            <div className="rule-thin my-12" />
+
+            <div className="grid gap-12 lg:grid-cols-2">
+              <section>
+                <div className="mb-6 flex items-baseline justify-between">
+                  <h2 className="font-display text-3xl">Modern</h2>
+                  <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+                    01
+                  </p>
                 </div>
-              </div>
-            </section>
-          </div>
+                <div className="overflow-hidden border border-[var(--rule)] bg-white shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
+                  <div
+                    className="origin-top-left scale-[0.6]"
+                    style={{ width: '167%', height: '650px', overflow: 'hidden' }}
+                  >
+                    <ModernTemplate content={SAMPLE} />
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--ink)]/80">
+                  Clean single-column layout. Sans-serif. Best for engineering, design, and
+                  tech-adjacent roles where ATS readability matters.
+                </p>
+              </section>
+
+              <section>
+                <div className="mb-6 flex items-baseline justify-between">
+                  <h2 className="font-display text-3xl">Classic</h2>
+                  <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+                    02
+                  </p>
+                </div>
+                <div className="overflow-hidden border border-[var(--rule)] bg-white shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
+                  <div
+                    className="origin-top-left scale-[0.6]"
+                    style={{ width: '167%', height: '650px', overflow: 'hidden' }}
+                  >
+                    <ClassicTemplate content={SAMPLE} />
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--ink)]/80">
+                  Two-column with sidebar for skills and credentials. Serif. Traditional, lawyerly,
+                  well-suited to consulting and academia.
+                </p>
+              </section>
+            </div>
+          </section>
         </main>
-      </div>
+      </>
     );
   },
 });

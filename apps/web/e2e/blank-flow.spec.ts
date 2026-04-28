@@ -10,17 +10,17 @@ test('signup → create blank resume → fill → export', async ({ page }) => {
   await page.goto('/signup');
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('test-password-1234');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: /Create account/ }).click();
 
   // Land on dashboard
   await page.waitForURL(/\/dashboard$/, { timeout: 10_000 });
-  await expect(page.getByRole('heading', { name: 'Your Resumes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your résumés.' })).toBeVisible();
 
   // Wait briefly for the tRPC client to initialise the session before mutating
   await page.waitForTimeout(1000);
 
   // Create new resume
-  const newResumeBtn = page.getByRole('button', { name: /^New resume$/ });
+  const newResumeBtn = page.getByRole('button', { name: /^New résumé →$/ });
   await expect(newResumeBtn).toBeEnabled({ timeout: 5_000 });
   await newResumeBtn.click();
   await page.waitForURL(/\/editor\//, { timeout: 15_000 });

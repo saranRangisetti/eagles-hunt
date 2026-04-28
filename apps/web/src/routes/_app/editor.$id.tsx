@@ -65,43 +65,56 @@ function EditorPage() {
   const template = (query.data?.template ?? 'modern') as 'modern' | 'classic';
 
   if (query.isLoading || !query.data) {
-    return <p className="p-8">Loading…</p>;
+    return <p className="p-8 font-mono-tab text-sm text-[var(--muted)]">Loading…</p>;
   }
 
   return (
-    <div className="grid h-[calc(100vh-65px)] grid-cols-2 gap-6 p-6">
-      <section className="overflow-y-auto rounded border bg-white p-4">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">{query.data.title}</h2>
-          <div className="flex items-center gap-2">
-            <select
-              className="rounded border px-2 py-1"
-              value={template}
-              onChange={(e) => update.mutate({ id, template: TemplateId.parse(e.target.value) })}
-            >
-              <option value="modern">Modern</option>
-              <option value="classic">Classic</option>
-            </select>
-            <button
-              type="button"
-              onClick={() => generatePdf.mutate({ resumeId: id })}
-              disabled={generatePdf.isPending}
-              className="rounded bg-zinc-900 px-3 py-1 text-white disabled:opacity-50"
-            >
-              {generatePdf.isPending ? 'Generating…' : 'Export PDF'}
-            </button>
+    <div className="grid h-[calc(100vh-89px)] grid-cols-1 lg:grid-cols-[1fr_1fr]">
+      {/* Left: form */}
+      <section className="overflow-y-auto border-r border-[var(--rule)] bg-[var(--paper)]">
+        <div className="sticky top-0 z-10 border-b border-[var(--rule)] bg-[var(--paper)] px-8 py-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="eyebrow mb-1">§ Editing</p>
+              <h2 className="font-display text-2xl">{query.data.title}</h2>
+            </div>
+            <div className="flex items-center gap-3">
+              <select
+                className="border border-[var(--rule)] bg-transparent px-3 py-2 font-mono-tab text-xs uppercase tracking-widest text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                value={template}
+                onChange={(e) => update.mutate({ id, template: TemplateId.parse(e.target.value) })}
+              >
+                <option value="modern">Modern</option>
+                <option value="classic">Classic</option>
+              </select>
+              <button
+                type="button"
+                onClick={() => generatePdf.mutate({ resumeId: id })}
+                disabled={generatePdf.isPending}
+                className="btn-primary"
+              >
+                {generatePdf.isPending ? '…' : 'Export PDF →'}
+              </button>
+            </div>
           </div>
         </div>
-        <SectionForms
-          register={form.register}
-          control={form.control}
-          setValue={form.setValue}
-          watch={form.watch}
-        />
+        <div className="p-8">
+          <SectionForms
+            register={form.register}
+            control={form.control}
+            setValue={form.setValue}
+            watch={form.watch}
+          />
+        </div>
       </section>
 
-      <section className="overflow-y-auto rounded border bg-zinc-100 p-4">
-        {watched?.contact && <Preview template={template} content={watched as ResumeContent} />}
+      {/* Right: preview */}
+      <section className="overflow-y-auto bg-[var(--paper-2)] p-8">
+        {watched?.contact && (
+          <div className="mx-auto max-w-[8.5in] origin-top scale-[0.85] shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
+            <Preview template={template} content={watched as ResumeContent} />
+          </div>
+        )}
       </section>
     </div>
   );

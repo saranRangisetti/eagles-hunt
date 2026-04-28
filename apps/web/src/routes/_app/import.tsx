@@ -41,12 +41,18 @@ function ImportPage() {
   }
 
   return (
-    <div className="mx-auto max-w-xl p-8">
-      <h1 className="text-2xl font-bold">Import a resume</h1>
-      <p className="mt-2 text-zinc-600">PDF or DOCX, up to 5 MB.</p>
+    <div className="mx-auto max-w-2xl px-6 py-20 md:px-12">
+      <p className="eyebrow mb-3">§ Import</p>
+      <h1 className="font-display text-balance text-5xl font-medium leading-tight">
+        Bring your existing résumé.
+      </h1>
+      <p className="mt-6 max-w-lg text-lg leading-relaxed text-[var(--ink)]/80">
+        We'll parse your PDF or DOCX into structured fields. Anything we can't read, you'll fill in
+        by hand — fields are clearly marked.
+      </p>
 
       <label
-        className="mt-6 flex h-48 cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed bg-white"
+        className="mt-12 flex h-64 cursor-pointer flex-col items-center justify-center border-2 border-dashed border-[var(--rule)] bg-[var(--paper-2)] transition-colors hover:border-[var(--terracotta)]"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
@@ -63,8 +69,12 @@ function ImportPage() {
             if (f) onFile(f);
           }}
         />
-        <p className="text-zinc-700">{busy ? 'Working…' : 'Click or drag a PDF / DOCX here'}</p>
-        <p className="mt-1 text-xs text-zinc-500">Up to 5 MB</p>
+        <p className="font-display text-2xl italic">
+          {busy ? 'Reading…' : 'Click or drag a PDF / DOCX here'}
+        </p>
+        <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+          PDF or DOCX · up to 5 MB
+        </p>
       </label>
     </div>
   );

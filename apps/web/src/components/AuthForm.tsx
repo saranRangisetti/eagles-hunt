@@ -27,8 +27,10 @@ export function AuthForm({ mode, onSuccess }: Props) {
   const [oauthLoading, setOauthLoading] = useState(false);
 
   async function onSubmit(values: FormValues) {
-    const fn = mode === 'login' ? supabase.auth.signInWithPassword : supabase.auth.signUp;
-    const { error } = await fn(values);
+    const { error } =
+      mode === 'login'
+        ? await supabase.auth.signInWithPassword(values)
+        : await supabase.auth.signUp(values);
     if (error) {
       toast.error(error.message);
       return;

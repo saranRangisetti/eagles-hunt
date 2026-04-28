@@ -49,12 +49,19 @@ export async function extractText(bytes: Uint8Array, format: Format): Promise<Ex
   let raw: string;
 
   const buf = Buffer.from(bytes);
-  if (format === 'pdf') {
-    const result = await getPdfLoader().parsePdf(buf);
-    raw = result.text;
-  } else {
-    const result = await getPdfLoader().extractDocx({ buffer: buf });
-    raw = result.value;
+  // Catch low-level pdf-parse / mammoth errors (e.g., "Invalid PDF structure" on
+  // unusual PDFs from non-Adobe generators). Spec says: always produce a resume,
+  // even on partial parse failure — the editor surfaces a "review this" banner.
+  try {
+    if (format === 'pdf') {
+      const result = await getPdfLoader().parsePdf(buf);
+      raw = result.text;
+    } else {
+      const result = await getPdfLoader().extractDocx({ buffer: buf });
+      raw = result.value;
+    }
+  } catch {
+    raw = '';
   }
 
   const normalized = raw

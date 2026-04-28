@@ -1,4 +1,5 @@
 import type { ResumeContent } from '@eh/schema';
+import React from 'react';
 import { formatRange } from './format';
 
 interface Props {

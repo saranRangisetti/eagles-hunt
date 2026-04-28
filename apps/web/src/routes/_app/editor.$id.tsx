@@ -4,8 +4,8 @@ import { trpc } from '@/lib/trpc';
 import { useDebounced } from '@/lib/use-debounced';
 import { ResumeContent, TemplateId } from '@eh/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -15,11 +15,10 @@ export const Route = createFileRoute('/_app/editor/$id')({
 
 function EditorPage() {
   const { id } = Route.useParams();
-  const _navigate = useNavigate();
-  const utils = trpc.useUtils();
   const query = trpc.resume.getById.useQuery({ id });
+  // Autosave mutation: do NOT invalidate the query — we already hold the latest content,
+  // and refetching would trigger form.reset → useWatch → a new debounced value → another save → loop.
   const update = trpc.resume.update.useMutation({
-    onSuccess: () => utils.resume.getById.invalidate({ id }),
     onError: (e) => toast.error(e.message),
   });
   const generatePdf = trpc.export.generatePdf.useMutation({
@@ -31,21 +30,37 @@ function EditorPage() {
 
   const form = useForm<ResumeContent>({
     resolver: zodResolver(ResumeContent),
+    defaultValues: {
+      contact: { fullName: '', email: '', phone: '', location: '', links: [] },
+      summary: '',
+      experience: [],
+      education: [],
+      skills: [],
+      projects: [],
+      certifications: [],
+    },
   });
 
+  // Reset form ONCE when initial data arrives. Subsequent data changes (e.g., from
+  // template-change refetches) must not re-reset, or we'd clobber unsaved edits.
+  const initialized = useRef(false);
   useEffect(() => {
-    if (query.data) form.reset(query.data.content);
+    if (query.data && !initialized.current) {
+      form.reset(query.data.content);
+      initialized.current = true;
+    }
   }, [query.data, form]);
 
   const watched = useWatch({ control: form.control });
   const debouncedContent = useDebounced(watched as ResumeContent | undefined, 800);
 
+  const updateMutate = update.mutate;
   useEffect(() => {
-    if (!debouncedContent || !query.data) return;
+    if (!debouncedContent || !initialized.current) return;
     const valid = ResumeContent.safeParse(debouncedContent);
     if (!valid.success) return;
-    update.mutate({ id, content: valid.data });
-  }, [debouncedContent, id, query.data, update]);
+    updateMutate({ id, content: valid.data });
+  }, [debouncedContent, id, updateMutate]);
 
   const template = (query.data?.template ?? 'modern') as 'modern' | 'classic';
 
@@ -86,7 +101,7 @@ function EditorPage() {
       </section>
 
       <section className="overflow-y-auto rounded border bg-zinc-100 p-4">
-        {watched && <Preview template={template} content={watched as ResumeContent} />}
+        {watched?.contact && <Preview template={template} content={watched as ResumeContent} />}
       </section>
     </div>
   );

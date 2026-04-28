@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@eh/schema": "workspace:*",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@eh/api": "workspace:*",
     "@eh/config": "workspace:*",
+    "@playwright/test": "^1.59.1",
     "@tailwindcss/vite": "4.0.0-beta.7",
     "@tanstack/router-plugin": "1.166.9",
     "@types/react": "19.0.0",

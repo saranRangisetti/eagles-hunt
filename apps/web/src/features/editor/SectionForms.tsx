@@ -274,6 +274,7 @@ function EducationSection({
 }
 
 function SkillsSection({
+  control,
   setValue,
 }: {
   register: UseFormRegister<FormValues>;
@@ -281,7 +282,7 @@ function SkillsSection({
   setValue: UseFormSetValue<FormValues>;
   watch: UseFormWatch<FormValues>;
 }) {
-  const skills: string[] = (useWatch({ name: 'skills' }) as string[] | undefined) ?? [];
+  const skills: string[] = (useWatch({ control, name: 'skills' }) as string[] | undefined) ?? [];
 
   const updateSkill = (i: number, val: string) => {
     const next = skills.map((s, si) => (si === i ? val : s));

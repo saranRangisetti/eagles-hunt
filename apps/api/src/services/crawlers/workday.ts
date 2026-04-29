@@ -28,7 +28,7 @@ interface WorkdayJobDetail {
 }
 
 const PAGE_SIZE = 20;
-const MAX_PAGES = 50; // safety cap: 1000 jobs per company per crawl
+const MAX_PAGES = 250; // safety cap: 5000 jobs/company per crawl
 
 /**
  * Fetch a single page of Workday postings via the CXS list endpoint.

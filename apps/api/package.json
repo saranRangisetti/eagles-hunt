@@ -15,7 +15,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:studio": "drizzle-kit studio",
-    "crawl": "tsx scripts/crawl-all.mjs"
+    "crawl": "tsx scripts/crawl-all.mjs",
+    "discover-workday": "tsx scripts/discover-workday.ts"
   },
   "dependencies": {
     "@eh/schema": "workspace:*",

@@ -57,6 +57,13 @@
       "when": 1777414716000,
       "tag": "0007_seed_workday_companies",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1777414718000,
+      "tag": "0008_workday_companies_v2",
+      "breakpoints": true
     }
   ]
 }

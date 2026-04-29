@@ -1,7 +1,7 @@
 {
   "extends": "@eh/config/tsconfig.app.json",
   "compilerOptions": {
-    "types": ["chrome"],
+    "types": ["chrome", "vite/client"],
     "paths": {
       "@/*": ["./src/*"]
     }

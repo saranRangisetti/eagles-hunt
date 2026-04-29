@@ -15,6 +15,7 @@ export const manifest: ManifestV3Export = {
   },
   content_scripts: [
     {
+      // Site adapters — fill forms on these domains
       matches: [
         'https://boards.greenhouse.io/*',
         'https://job-boards.greenhouse.io/*',
@@ -25,11 +26,18 @@ export const manifest: ManifestV3Export = {
       js: ['src/content/index.ts'],
       run_at: 'document_idle',
     },
+    {
+      // Web bridge — read auth session from the Eagles Hunt web app
+      matches: ['http://localhost:5173/*', 'https://eagles-hunt.vercel.app/*'],
+      js: ['src/web-bridge/index.ts'],
+      run_at: 'document_idle',
+    },
   ],
   permissions: ['storage', 'activeTab', 'scripting'],
   host_permissions: [
     'http://localhost:5173/*',
     'http://localhost:4000/*',
+    'https://eagles-hunt.vercel.app/*',
     'https://boards.greenhouse.io/*',
     'https://job-boards.greenhouse.io/*',
     'https://jobs.lever.co/*',

@@ -16,6 +16,8 @@ const EnvSchema = z.object({
     .optional()
     .or(z.literal(''))
     .transform((v) => v || undefined),
+  ADZUNA_APP_ID: z.string().optional(),
+  ADZUNA_APP_KEY: z.string().optional(),
 });
 
 export const env = EnvSchema.parse(process.env);

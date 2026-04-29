@@ -69,9 +69,14 @@ export const companies = pgTable('companies', {
   id: uuid('id').primaryKey().defaultRandom(),
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
-  atsKind: text('ats_kind', { enum: ['greenhouse', 'lever', 'adzuna', 'other'] }).notNull(),
+  atsKind: text('ats_kind', {
+    enum: ['greenhouse', 'lever', 'adzuna', 'workday', 'other'],
+  }).notNull(),
   atsCompanyId: text('ats_company_id'),
   website: text('website'),
+  wdTenant: text('wd_tenant'),
+  wdCluster: text('wd_cluster'),
+  wdSite: text('wd_site'),
   lastCrawledAt: timestamp('last_crawled_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });
@@ -83,7 +88,7 @@ export const jobs = pgTable(
     companyId: uuid('company_id')
       .notNull()
       .references(() => companies.id, { onDelete: 'cascade' }),
-    source: text('source', { enum: ['greenhouse', 'lever', 'adzuna'] }).notNull(),
+    source: text('source', { enum: ['greenhouse', 'lever', 'adzuna', 'workday'] }).notNull(),
     externalId: text('external_id').notNull(),
     title: text('title').notNull(),
     location: text('location'),

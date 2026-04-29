@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-export const AtsKind = z.enum(['greenhouse', 'lever', 'adzuna', 'other']);
+export const AtsKind = z.enum(['greenhouse', 'lever', 'adzuna', 'workday', 'other']);
 export type AtsKind = z.infer<typeof AtsKind>;
 
-export const JobSource = z.enum(['greenhouse', 'lever', 'adzuna']);
+export const JobSource = z.enum(['greenhouse', 'lever', 'adzuna', 'workday']);
 export type JobSource = z.infer<typeof JobSource>;
 
 export const RemoteKind = z.enum(['on-site', 'hybrid', 'remote', 'unknown']);

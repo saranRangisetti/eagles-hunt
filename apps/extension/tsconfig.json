@@ -1,0 +1,10 @@
+{
+  "extends": "@eh/config/tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["chrome"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

@@ -14,6 +14,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppSavedRouteImport } from './routes/_app/saved'
 import { Route as AppImportRouteImport } from './routes/_app/import'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppJobsIndexRouteImport } from './routes/_app/jobs.index'
@@ -43,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppSavedRoute = AppSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppImportRoute = AppImportRouteImport.update({
   id: '/import',
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/dashboard': typeof AppDashboardRoute
   '/import': typeof AppImportRoute
+  '/saved': typeof AppSavedRoute
   '/editor/$id': typeof AppEditorIdRoute
   '/jobs/$id': typeof AppJobsIdRoute
   '/jobs/': typeof AppJobsIndexRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/dashboard': typeof AppDashboardRoute
   '/import': typeof AppImportRoute
+  '/saved': typeof AppSavedRoute
   '/editor/$id': typeof AppEditorIdRoute
   '/jobs/$id': typeof AppJobsIdRoute
   '/jobs': typeof AppJobsIndexRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/import': typeof AppImportRoute
+  '/_app/saved': typeof AppSavedRoute
   '/_app/editor/$id': typeof AppEditorIdRoute
   '/_app/jobs/$id': typeof AppJobsIdRoute
   '/_app/jobs/': typeof AppJobsIndexRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard'
     | '/import'
+    | '/saved'
     | '/editor/$id'
     | '/jobs/$id'
     | '/jobs/'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard'
     | '/import'
+    | '/saved'
     | '/editor/$id'
     | '/jobs/$id'
     | '/jobs'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_app/dashboard'
     | '/_app/import'
+    | '/_app/saved'
     | '/_app/editor/$id'
     | '/_app/jobs/$id'
     | '/_app/jobs/'
@@ -187,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/saved': {
+      id: '/_app/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof AppSavedRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/import': {
       id: '/_app/import'
       path: '/import'
@@ -228,6 +247,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppImportRoute: typeof AppImportRoute
+  AppSavedRoute: typeof AppSavedRoute
   AppEditorIdRoute: typeof AppEditorIdRoute
   AppJobsIdRoute: typeof AppJobsIdRoute
   AppJobsIndexRoute: typeof AppJobsIndexRoute
@@ -236,6 +256,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppImportRoute: AppImportRoute,
+  AppSavedRoute: AppSavedRoute,
   AppEditorIdRoute: AppEditorIdRoute,
   AppJobsIdRoute: AppJobsIdRoute,
   AppJobsIndexRoute: AppJobsIndexRoute,

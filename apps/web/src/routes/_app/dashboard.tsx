@@ -23,7 +23,10 @@ function Dashboard() {
             Your résumés.
           </h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
+          <Link to="/jobs" className="btn-ghost">
+            Find jobs
+          </Link>
           <Link to="/import" className="btn-ghost">
             Import existing
           </Link>

@@ -126,6 +126,9 @@ importers:
       '@eh/schema':
         specifier: workspace:*
         version: link:../../packages/schema
+      '@eh/templates':
+        specifier: workspace:*
+        version: link:../../packages/templates
       react:
         specifier: 19.0.0
         version: 19.0.0

@@ -17,4 +17,13 @@ export type ExtMessage =
   | { type: 'GET_SESSION' }
   | { type: 'GET_SESSION_RESULT'; payload: SessionPayload | null }
   | { type: 'FILL_REQUEST'; resumeId: string }
-  | { type: 'FILL_RESULT'; ok: boolean; filledCount?: number; skipped?: string[]; error?: string };
+  | { type: 'FILL_RESULT'; ok: boolean; filledCount?: number; skipped?: string[]; error?: string }
+  | { type: 'MATCH_SCORE_REQUEST' }
+  | {
+      type: 'MATCH_SCORE_RESULT';
+      score: number;
+      matchedSkills: string[];
+      missingSkills: string[];
+      yearsHint: number | null;
+    }
+  | { type: 'COMPLETION_PROGRESS'; filledCount: number; totalFields: number };

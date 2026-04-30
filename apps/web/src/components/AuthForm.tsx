@@ -50,39 +50,42 @@ export function AuthForm({ mode, onSuccess }: Props) {
   }
 
   return (
-    <>
-      <div className="grain" aria-hidden="true" />
-      <main className="relative z-10 mx-auto grid min-h-screen max-w-md grid-rows-[auto_1fr_auto] px-6 py-12">
-        <header>
-          <Link to="/" className="font-display text-lg italic">
-            Eagles Hunt
-          </Link>
-        </header>
+    <div className="relative min-h-screen overflow-hidden">
+      <div className="orb left-[-15%] top-[-10%] h-[500px] w-[500px] bg-[var(--violet)]" />
+      <div className="orb right-[-10%] bottom-[-10%] h-[500px] w-[500px] bg-[var(--cyan)]" />
+      <div className="noise" aria-hidden />
 
-        <div className="flex flex-col justify-center">
-          <p className="eyebrow mb-3">{mode === 'login' ? 'Welcome back' : 'New here'}</p>
-          <h1 className="font-display text-balance text-5xl font-medium leading-[0.95]">
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col px-6 py-12">
+        <Link to="/" className="font-display text-xl font-semibold gradient-text">
+          Eagles Hunt
+        </Link>
+
+        <div className="my-auto">
+          <span className="chip" data-color={mode === 'login' ? 'cyan' : 'pink'}>
+            {mode === 'login' ? 'Welcome back' : 'New here'}
+          </span>
+          <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-[0.95]">
             {mode === 'login' ? (
               'Pick up where you left off.'
             ) : (
               <>
-                Let's <em className="text-[var(--terracotta)]">begin.</em>
+                Let's <span className="gradient-text">begin.</span>
               </>
             )}
           </h1>
 
-          <form className="mt-12 space-y-8" onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form className="mt-10 space-y-5" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div>
-              <label htmlFor="auth-email" className="eyebrow block mb-2">
+              <label htmlFor="auth-email" className="eyebrow mb-2 block">
                 Email
               </label>
               <input id="auth-email" type="email" className="field" {...register('email')} />
               {errors.email && (
-                <p className="mt-2 text-sm text-[var(--terracotta)]">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-[var(--pink)]">{errors.email.message}</p>
               )}
             </div>
             <div>
-              <label htmlFor="auth-password" className="eyebrow block mb-2">
+              <label htmlFor="auth-password" className="eyebrow mb-2 block">
                 Password
               </label>
               <input
@@ -92,55 +95,55 @@ export function AuthForm({ mode, onSuccess }: Props) {
                 {...register('password')}
               />
               {errors.password && (
-                <p className="mt-2 text-sm text-[var(--terracotta)]">{errors.password.message}</p>
+                <p className="mt-2 text-sm text-[var(--pink)]">{errors.password.message}</p>
               )}
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-              {isSubmitting ? '…' : mode === 'login' ? 'Log in →' : 'Create account →'}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-primary w-full justify-center"
+            >
+              {isSubmitting ? '...' : mode === 'login' ? 'Log in →' : 'Create account →'}
             </button>
           </form>
 
-          <div className="mt-10 flex items-center gap-4">
-            <div className="rule-thin flex-1" />
-            <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+          <div className="my-8 flex items-center gap-4">
+            <div className="h-px flex-1 bg-[var(--rule)]" />
+            <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
               or
             </span>
-            <div className="rule-thin flex-1" />
+            <div className="h-px flex-1 bg-[var(--rule)]" />
           </div>
 
           <button
             onClick={withGoogle}
             disabled={oauthLoading}
             type="button"
-            className="btn-ghost mt-6 w-full"
+            className="btn-ghost w-full justify-center"
           >
             Continue with Google
           </button>
 
-          <p className="mt-12 text-center text-sm text-[var(--muted)]">
+          <p className="mt-10 text-center text-sm text-[var(--text-2)]">
             {mode === 'login' ? (
               <>
-                No account yet?{' '}
-                <Link to="/signup" className="link-underline text-[var(--ink)]">
+                No account?{' '}
+                <Link to="/signup" className="link-underline text-[var(--text)]">
                   Sign up
                 </Link>
               </>
             ) : (
               <>
                 Already have one?{' '}
-                <Link to="/login" className="link-underline text-[var(--ink)]">
+                <Link to="/login" className="link-underline text-[var(--text)]">
                   Log in
                 </Link>
               </>
             )}
           </p>
         </div>
-
-        <footer className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-          § The résumé, reconsidered
-        </footer>
       </main>
-    </>
+    </div>
   );
 }

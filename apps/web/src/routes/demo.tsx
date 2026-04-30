@@ -77,78 +77,85 @@ const SAMPLE: ResumeContent = {
 export const Route = createFileRoute('/demo')({
   component: function Demo() {
     return (
-      <>
-        <div className="grain" aria-hidden="true" />
-        <main className="relative z-10 min-h-screen">
-          <header className="border-b border-[var(--rule)]">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-12">
-              <Link to="/" className="font-display text-lg italic">
-                ← Eagles Hunt
-              </Link>
-              <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-                Templates · Sample data
+      <main className="relative min-h-screen overflow-hidden">
+        <div className="orb left-[-10%] top-[-5%] h-[400px] w-[400px] bg-[var(--violet)]" />
+        <div className="orb right-[-10%] bottom-[-5%] h-[400px] w-[400px] bg-[var(--cyan)]" />
+        <div className="noise" aria-hidden />
+
+        <header className="relative z-10 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--bg)_80%,transparent)] backdrop-blur-xl">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-12">
+            <Link to="/" className="font-display text-lg font-semibold gradient-text">
+              ← Eagles Hunt
+            </Link>
+            <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
+              Templates · Sample data
+            </p>
+          </div>
+        </header>
+
+        <section className="relative z-10 mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
+          <span className="chip" data-color="amber">
+            § Templates
+          </span>
+          <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
+            Two templates, <span className="gradient-text">written by hand.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-2)]">
+            These are the same React components used to render the live editor preview AND the
+            exported PDF. What you see is what you get.
+          </p>
+
+          <div className="mt-16 grid gap-8 lg:grid-cols-2">
+            <div className="glass card-hover relative overflow-hidden p-6">
+              <div className="absolute inset-0 rounded-[1rem] bg-gradient-to-br from-[var(--violet)] via-transparent to-[var(--cyan)] opacity-10 pointer-events-none" />
+              <div className="relative z-10 mb-6 flex items-baseline justify-between">
+                <div>
+                  <span className="chip" data-color="violet">
+                    01
+                  </span>
+                  <h2 className="font-display mt-2 text-3xl font-semibold">Modern</h2>
+                </div>
+              </div>
+              <div className="relative z-10 overflow-hidden rounded-lg border border-[var(--rule)] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+                <div
+                  className="origin-top-left scale-[0.6]"
+                  style={{ width: '167%', height: '650px', overflow: 'hidden' }}
+                >
+                  <ModernTemplate content={SAMPLE} />
+                </div>
+              </div>
+              <p className="relative z-10 mt-4 text-sm leading-relaxed text-[var(--text-2)]">
+                Clean single-column layout. Sans-serif. Best for engineering, design, and
+                tech-adjacent roles where ATS readability matters.
               </p>
             </div>
-          </header>
 
-          <section className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
-            <p className="eyebrow mb-3">§ Templates</p>
-            <h1 className="font-display text-balance text-5xl font-medium leading-tight md:text-6xl">
-              Two templates, written <em className="text-[var(--terracotta)]">by hand.</em>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink)]/80">
-              These are the same React components used to render the live editor preview AND the
-              exported PDF. What you see is what you get.
-            </p>
-
-            <div className="rule-thin my-12" />
-
-            <div className="grid gap-12 lg:grid-cols-2">
-              <section>
-                <div className="mb-6 flex items-baseline justify-between">
-                  <h2 className="font-display text-3xl">Modern</h2>
-                  <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-                    01
-                  </p>
-                </div>
-                <div className="overflow-hidden border border-[var(--rule)] bg-white shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
-                  <div
-                    className="origin-top-left scale-[0.6]"
-                    style={{ width: '167%', height: '650px', overflow: 'hidden' }}
-                  >
-                    <ModernTemplate content={SAMPLE} />
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--ink)]/80">
-                  Clean single-column layout. Sans-serif. Best for engineering, design, and
-                  tech-adjacent roles where ATS readability matters.
-                </p>
-              </section>
-
-              <section>
-                <div className="mb-6 flex items-baseline justify-between">
-                  <h2 className="font-display text-3xl">Classic</h2>
-                  <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+            <div className="glass card-hover relative overflow-hidden p-6">
+              <div className="absolute inset-0 rounded-[1rem] bg-gradient-to-br from-[var(--pink)] via-transparent to-[var(--amber)] opacity-10 pointer-events-none" />
+              <div className="relative z-10 mb-6 flex items-baseline justify-between">
+                <div>
+                  <span className="chip" data-color="amber">
                     02
-                  </p>
+                  </span>
+                  <h2 className="font-display mt-2 text-3xl font-semibold">Classic</h2>
                 </div>
-                <div className="overflow-hidden border border-[var(--rule)] bg-white shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
-                  <div
-                    className="origin-top-left scale-[0.6]"
-                    style={{ width: '167%', height: '650px', overflow: 'hidden' }}
-                  >
-                    <ClassicTemplate content={SAMPLE} />
-                  </div>
+              </div>
+              <div className="relative z-10 overflow-hidden rounded-lg border border-[var(--rule)] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+                <div
+                  className="origin-top-left scale-[0.6]"
+                  style={{ width: '167%', height: '650px', overflow: 'hidden' }}
+                >
+                  <ClassicTemplate content={SAMPLE} />
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--ink)]/80">
-                  Two-column with sidebar for skills and credentials. Serif. Traditional, lawyerly,
-                  well-suited to consulting and academia.
-                </p>
-              </section>
+              </div>
+              <p className="relative z-10 mt-4 text-sm leading-relaxed text-[var(--text-2)]">
+                Two-column with sidebar for skills and credentials. Serif. Traditional, lawyerly,
+                well-suited to consulting and academia.
+              </p>
             </div>
-          </section>
-        </main>
-      </>
+          </div>
+        </section>
+      </main>
     );
   },
 });

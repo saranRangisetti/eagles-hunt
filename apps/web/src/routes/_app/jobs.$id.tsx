@@ -14,6 +14,19 @@ const STATUS_OPTIONS: { value: UserJobStatus; label: string }[] = [
   { value: 'passed', label: 'Passed' },
 ];
 
+function remoteColor(kind: string): string {
+  if (kind === 'remote') return 'lime';
+  if (kind === 'hybrid') return 'cyan';
+  return 'amber';
+}
+
+function statusColor(status: string): string {
+  if (status === 'saved') return 'cyan';
+  if (status === 'applied') return 'violet';
+  if (status === 'interview') return 'amber';
+  return 'pink';
+}
+
 function JobDetail() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
@@ -50,7 +63,7 @@ function JobDetail() {
 
   if (query.isLoading) {
     return (
-      <p className="mx-auto max-w-3xl px-6 py-16 font-mono-tab text-sm text-[var(--muted)]">
+      <p className="mx-auto max-w-3xl px-6 py-16 font-mono-tab text-sm text-[var(--text-3)]">
         Loading…
       </p>
     );
@@ -58,7 +71,7 @@ function JobDetail() {
   if (query.isError || !query.data) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <p className="font-display text-3xl italic">Not found.</p>
+        <p className="font-display text-3xl font-semibold">Not found.</p>
         <Link to="/jobs" className="link-underline mt-4 inline-block">
           ← Back to jobs
         </Link>
@@ -74,116 +87,125 @@ function JobDetail() {
       <button
         type="button"
         onClick={() => navigate({ to: '/jobs' })}
-        className="link-underline mb-12 text-sm text-[var(--muted)]"
+        className="link-underline mb-12 text-sm text-[var(--text-2)]"
       >
         ← Back to jobs
       </button>
 
-      <header className="mb-10">
-        <p className="eyebrow mb-3">
-          {job.company.name}
-          {' · '}
-          <span className="lowercase tracking-widest">{job.source}</span>
-        </p>
-        <h1 className="font-display text-balance text-4xl font-medium leading-tight md:text-5xl">
-          {job.title}
-        </h1>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          {job.location && <span className="text-[var(--ink)]">{job.location}</span>}
-          <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-            {job.remoteKind}
-          </span>
-          {job.postedAt && (
-            <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-              Posted {new Date(job.postedAt).toLocaleDateString()}
+      <div className="glass p-8 md:p-10">
+        <header className="mb-8">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="chip" data-color="violet">
+              {job.source}
             </span>
+            <span className="chip" data-color={remoteColor(job.remoteKind)}>
+              {job.remoteKind}
+            </span>
+            {currentStatus && (
+              <span className="chip" data-color={statusColor(currentStatus)}>
+                ★ {currentStatus}
+              </span>
+            )}
+          </div>
+          <p className="eyebrow mb-3">{job.company.name}</p>
+          <h1 className="font-display text-balance text-4xl font-semibold leading-tight gradient-text md:text-5xl">
+            {job.title}
+          </h1>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--text-2)]">
+            {job.location && <span>{job.location}</span>}
+            {job.postedAt && (
+              <span className="font-mono-tab text-xs uppercase tracking-widest">
+                Posted {new Date(job.postedAt).toLocaleDateString()}
+              </span>
+            )}
+          </div>
+        </header>
+
+        {/* Action bar */}
+        <div className="mb-8 flex flex-wrap items-center gap-3 border-y border-[var(--rule)] py-5">
+          <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            Apply on {job.company.name} →
+          </a>
+
+          {currentStatus ? (
+            <>
+              <select
+                value={currentStatus}
+                onChange={(e) =>
+                  updateStatus.mutate({ jobId: job.id, status: e.target.value as UserJobStatus })
+                }
+                disabled={updateStatus.isPending}
+                className="field"
+                style={{ width: 'auto', padding: '0.5rem 0.75rem' }}
+              >
+                {STATUS_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => remove.mutate({ jobId: job.id })}
+                disabled={remove.isPending}
+                className="link-underline text-sm text-[var(--pink)]"
+              >
+                Remove
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => save.mutate({ jobId: job.id, status: 'saved' })}
+                disabled={save.isPending}
+                className="btn-ghost"
+              >
+                ★ Save
+              </button>
+              <button
+                type="button"
+                onClick={() => save.mutate({ jobId: job.id, status: 'applied' })}
+                disabled={save.isPending}
+                className="btn-ghost"
+              >
+                Mark applied
+              </button>
+              <button
+                type="button"
+                onClick={() => save.mutate({ jobId: job.id, status: 'passed' })}
+                disabled={save.isPending}
+                className="link-underline ml-auto text-sm text-[var(--text-2)]"
+              >
+                Pass
+              </button>
+            </>
           )}
         </div>
-      </header>
 
-      {/* Action bar */}
-      <div className="mb-12 flex flex-wrap items-center gap-3 border-y border-[var(--rule)] py-5">
-        <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-          Apply on {job.company.name} →
-        </a>
-
-        {currentStatus ? (
-          <>
-            <select
-              value={currentStatus}
-              onChange={(e) =>
-                updateStatus.mutate({ jobId: job.id, status: e.target.value as UserJobStatus })
-              }
-              disabled={updateStatus.isPending}
-              className="border border-[var(--rule)] bg-transparent px-3 py-2 font-mono-tab text-xs uppercase tracking-widest focus:border-[var(--ink)] focus:outline-none"
-            >
-              {STATUS_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => remove.mutate({ jobId: job.id })}
-              disabled={remove.isPending}
-              className="link-underline text-sm text-[var(--terracotta)]"
-            >
-              Remove
-            </button>
-          </>
+        {/* Description */}
+        {job.description ? (
+          <div className="whitespace-pre-wrap font-sans text-[15px] leading-[1.8] text-[var(--text-2)]">
+            {job.description}
+          </div>
         ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => save.mutate({ jobId: job.id, status: 'saved' })}
-              disabled={save.isPending}
-              className="btn-ghost"
-            >
-              ★ Save
-            </button>
-            <button
-              type="button"
-              onClick={() => save.mutate({ jobId: job.id, status: 'applied' })}
-              disabled={save.isPending}
-              className="btn-ghost"
-            >
-              Mark applied
-            </button>
-            <button
-              type="button"
-              onClick={() => save.mutate({ jobId: job.id, status: 'passed' })}
-              disabled={save.isPending}
-              className="link-underline ml-auto text-sm text-[var(--muted)]"
-            >
-              Pass
-            </button>
-          </>
+          <p className="text-[var(--text-2)]">
+            No description provided. Click "Apply" to view on the source site.
+          </p>
         )}
+
+        <footer className="mt-10 border-t border-[var(--rule)] pt-6 font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
+          Source:{' '}
+          <a
+            href={job.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline text-[var(--text-2)]"
+          >
+            {job.sourceUrl}
+          </a>
+        </footer>
       </div>
-
-      {/* Description */}
-      {job.description ? (
-        <div className="prose-editorial whitespace-pre-wrap font-sans text-[15px] leading-[1.8] text-[var(--ink)]/90">
-          {job.description}
-        </div>
-      ) : (
-        <p className="text-[var(--muted)]">
-          No description provided. Click "Apply" to view on the source site.
-        </p>
-      )}
-
-      <footer className="mt-16 border-t border-[var(--rule)] pt-6 font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-        Source:{' '}
-        <a
-          href={job.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-underline text-[var(--ink)]"
-        >
-          {job.sourceUrl}
-        </a>
-      </footer>
     </article>
   );
 }

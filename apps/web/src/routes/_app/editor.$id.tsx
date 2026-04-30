@@ -65,22 +65,25 @@ function EditorPage() {
   const template = (query.data?.template ?? 'modern') as 'modern' | 'classic';
 
   if (query.isLoading || !query.data) {
-    return <p className="p-8 font-mono-tab text-sm text-[var(--muted)]">Loading…</p>;
+    return <p className="p-8 font-mono-tab text-sm text-[var(--text-3)]">Loading…</p>;
   }
 
   return (
-    <div className="grid h-[calc(100vh-89px)] grid-cols-1 lg:grid-cols-[1fr_1fr]">
+    <div className="grid h-[calc(100vh-65px)] grid-cols-1 lg:grid-cols-[1fr_1fr]">
       {/* Left: form */}
-      <section className="overflow-y-auto border-r border-[var(--rule)] bg-[var(--paper)]">
-        <div className="sticky top-0 z-10 border-b border-[var(--rule)] bg-[var(--paper)] px-8 py-5">
+      <section className="overflow-y-auto border-r border-[var(--rule)] bg-[var(--bg-2)]">
+        <div className="sticky top-0 z-10 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--bg-2)_90%,transparent)] px-8 py-5 backdrop-blur-md">
           <div className="flex items-center justify-between">
             <div>
-              <p className="eyebrow mb-1">§ Editing</p>
-              <h2 className="font-display text-2xl">{query.data.title}</h2>
+              <span className="chip" data-color="violet">
+                § Editing
+              </span>
+              <h2 className="font-display mt-2 text-2xl font-semibold">{query.data.title}</h2>
             </div>
             <div className="flex items-center gap-3">
               <select
-                className="border border-[var(--rule)] bg-transparent px-3 py-2 font-mono-tab text-xs uppercase tracking-widest text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                className="field"
+                style={{ width: 'auto', padding: '0.5rem 0.75rem' }}
                 value={template}
                 onChange={(e) => update.mutate({ id, template: TemplateId.parse(e.target.value) })}
               >
@@ -108,10 +111,10 @@ function EditorPage() {
         </div>
       </section>
 
-      {/* Right: preview */}
-      <section className="overflow-y-auto bg-[var(--paper-2)] p-8">
+      {/* Right: preview — stays paper-white since templates have their own styling */}
+      <section className="overflow-y-auto bg-[var(--surface-2)] p-8">
         {watched?.contact && (
-          <div className="mx-auto max-w-[8.5in] origin-top scale-[0.85] shadow-[0_2px_8px_rgba(28,25,23,0.06)]">
+          <div className="mx-auto max-w-[8.5in] origin-top scale-[0.85] shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
             <Preview template={template} content={watched as ResumeContent} />
           </div>
         )}

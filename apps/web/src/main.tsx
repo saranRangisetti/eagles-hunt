@@ -5,9 +5,13 @@ import posthog from 'posthog-js';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useAuth } from './lib/auth';
+import { initTheme } from './lib/theme';
 import { createTrpcClient, trpc } from './lib/trpc';
 import { router } from './router';
 import './styles.css';
+
+// Apply stored theme before first render
+initTheme();
 
 const sentryDsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
 if (sentryDsn) {

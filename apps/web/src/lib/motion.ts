@@ -18,6 +18,8 @@ export { LazyMotion, domAnimation };
 // Minimal motion-specific props we actually use on the landing page.
 interface MotionAnimProps extends AnimationProps {
   ref?: Ref<HTMLElement>;
+  whileInView?: AnimationProps['animate'];
+  viewport?: { once?: boolean; amount?: number | 'some' | 'all'; margin?: string };
 }
 
 // Prop types: full HTML attributes merged with motion animation props.
@@ -27,9 +29,16 @@ type MotionPProps = HTMLAttributes<HTMLParagraphElement> & MotionAnimProps;
 type MotionH1Props = HTMLAttributes<HTMLHeadingElement> & MotionAnimProps;
 type MotionDivProps = HTMLAttributes<HTMLDivElement> & MotionAnimProps;
 
+// Prop types for additional elements
+type MotionArticleProps = HTMLAttributes<HTMLElement> & MotionAnimProps;
+
 // biome-ignore lint/suspicious/noExplicitAny: isolated cast for framer-motion 11 + @types/react 19 compat
 export const Mp = m.p as unknown as (props: MotionPProps) => React.ReactElement | null;
 // biome-ignore lint/suspicious/noExplicitAny: isolated cast for framer-motion 11 + @types/react 19 compat
 export const Mh1 = m.h1 as unknown as (props: MotionH1Props) => React.ReactElement | null;
 // biome-ignore lint/suspicious/noExplicitAny: isolated cast for framer-motion 11 + @types/react 19 compat
 export const Mdiv = m.div as unknown as (props: MotionDivProps) => React.ReactElement | null;
+// biome-ignore lint/suspicious/noExplicitAny: isolated cast for framer-motion 11 + @types/react 19 compat
+export const Marticle = m.article as unknown as (
+  props: MotionArticleProps,
+) => React.ReactElement | null;

@@ -29,7 +29,7 @@ export function SectionForms({ register, control, setValue, watch }: Props) {
 function ContactSection({ register }: { register: UseFormRegister<FormValues> }) {
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
-      <legend className="font-display text-2xl mb-4">Contact</legend>
+      <legend className="font-display text-2xl font-semibold mb-4">Contact</legend>
       <div className="grid grid-cols-2 gap-6">
         <input className="field" placeholder="Full name" {...register('contact.fullName')} />
         <input className="field" placeholder="Email" {...register('contact.email')} />
@@ -43,7 +43,7 @@ function ContactSection({ register }: { register: UseFormRegister<FormValues> })
 function SummarySection({ register }: { register: UseFormRegister<FormValues> }) {
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
-      <legend className="font-display text-2xl mb-4">Summary</legend>
+      <legend className="font-display text-2xl font-semibold mb-4">Summary</legend>
       <textarea
         rows={4}
         className="field"
@@ -69,10 +69,10 @@ function ExperienceSection({
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
       <div className="flex items-center justify-between mb-4">
-        <legend className="font-display text-2xl">Experience</legend>
+        <legend className="font-display text-2xl font-semibold">Experience</legend>
         <button
           type="button"
-          className="link-underline text-sm"
+          className="link-underline text-sm text-[var(--violet-soft)]"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -89,7 +89,11 @@ function ExperienceSection({
       </div>
       <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+          <div
+            key={f.id}
+            className="space-y-4 border-l-2 border-[var(--violet)] pl-4"
+            style={{ borderColor: 'color-mix(in oklab, var(--violet) 40%, transparent)' }}
+          >
             <div className="grid grid-cols-2 gap-6">
               <input className="field" placeholder="Title" {...register(`experience.${i}.title`)} />
               <input
@@ -115,7 +119,7 @@ function ExperienceSection({
             <BulletEditor index={i} setValue={setValue} watch={watch} />
             <button
               type="button"
-              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              className="text-sm text-[var(--pink)] link-underline"
               onClick={() => remove(i)}
             >
               Remove role
@@ -181,14 +185,18 @@ function BulletEditor({
           />
           <button
             type="button"
-            className="text-[var(--terracotta)] hover:text-[var(--ink)]"
+            className="text-[var(--pink)] hover:text-[var(--pink-soft)]"
             onClick={() => removeBullet(j)}
           >
             ×
           </button>
         </div>
       ))}
-      <button type="button" className="link-underline text-sm" onClick={addBullet}>
+      <button
+        type="button"
+        className="link-underline text-sm text-[var(--violet-soft)]"
+        onClick={addBullet}
+      >
         + Bullet
       </button>
     </div>
@@ -206,10 +214,10 @@ function EducationSection({
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
       <div className="flex items-center justify-between mb-4">
-        <legend className="font-display text-2xl">Education</legend>
+        <legend className="font-display text-2xl font-semibold">Education</legend>
         <button
           type="button"
-          className="link-underline text-sm"
+          className="link-underline text-sm text-[var(--violet-soft)]"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -225,7 +233,11 @@ function EducationSection({
       </div>
       <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+          <div
+            key={f.id}
+            className="space-y-4 border-l-2 pl-4"
+            style={{ borderColor: 'color-mix(in oklab, var(--cyan) 40%, transparent)' }}
+          >
             <div className="grid grid-cols-2 gap-6">
               <input
                 className="field"
@@ -259,7 +271,7 @@ function EducationSection({
             </div>
             <button
               type="button"
-              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              className="text-sm text-[var(--pink)] link-underline"
               onClick={() => remove(i)}
             >
               Remove
@@ -300,8 +312,12 @@ function SkillsSection({
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
       <div className="flex items-center justify-between mb-4">
-        <legend className="font-display text-2xl">Skills</legend>
-        <button type="button" className="link-underline text-sm" onClick={addSkill}>
+        <legend className="font-display text-2xl font-semibold">Skills</legend>
+        <button
+          type="button"
+          className="link-underline text-sm text-[var(--violet-soft)]"
+          onClick={addSkill}
+        >
           + Add skill
         </button>
       </div>
@@ -316,7 +332,7 @@ function SkillsSection({
             />
             <button
               type="button"
-              className="text-[var(--terracotta)] hover:text-[var(--ink)]"
+              className="text-[var(--pink)] hover:text-[var(--pink-soft)]"
               onClick={() => removeSkill(i)}
             >
               ×
@@ -339,10 +355,10 @@ function ProjectsSection({
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
       <div className="flex items-center justify-between mb-4">
-        <legend className="font-display text-2xl">Projects</legend>
+        <legend className="font-display text-2xl font-semibold">Projects</legend>
         <button
           type="button"
-          className="link-underline text-sm"
+          className="link-underline text-sm text-[var(--violet-soft)]"
           onClick={() => append({ id: nanoid(10), name: '', description: '', bullets: [] })}
         >
           + Add project
@@ -350,7 +366,11 @@ function ProjectsSection({
       </div>
       <div className="mt-3 space-y-8">
         {fields.map((f, i) => (
-          <div key={f.id} className="space-y-4 border-l-2 border-[var(--rule)] pl-4">
+          <div
+            key={f.id}
+            className="space-y-4 border-l-2 pl-4"
+            style={{ borderColor: 'color-mix(in oklab, var(--lime) 40%, transparent)' }}
+          >
             <div className="grid grid-cols-2 gap-6">
               <input className="field" placeholder="Name" {...register(`projects.${i}.name`)} />
               <input
@@ -367,7 +387,7 @@ function ProjectsSection({
             />
             <button
               type="button"
-              className="text-[var(--terracotta)] hover:text-[var(--ink)] text-sm"
+              className="text-sm text-[var(--pink)] link-underline"
               onClick={() => remove(i)}
             >
               Remove
@@ -390,10 +410,10 @@ function CertificationsSection({
   return (
     <fieldset className="border-b border-[var(--rule)] pb-10 mb-10">
       <div className="flex items-center justify-between mb-4">
-        <legend className="font-display text-2xl">Certifications</legend>
+        <legend className="font-display text-2xl font-semibold">Certifications</legend>
         <button
           type="button"
-          className="link-underline text-sm"
+          className="link-underline text-sm text-[var(--violet-soft)]"
           onClick={() => append({ id: nanoid(10), name: '', issuer: '', date: '2024-01' })}
         >
           + Add certification
@@ -415,7 +435,7 @@ function CertificationsSection({
             />
             <button
               type="button"
-              className="text-[var(--terracotta)] hover:text-[var(--ink)] pb-2"
+              className="text-[var(--pink)] hover:text-[var(--pink-soft)] pb-2"
               onClick={() => remove(i)}
             >
               ×

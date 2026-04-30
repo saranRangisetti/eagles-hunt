@@ -1,4 +1,4 @@
-import { LazyMotion, Mdiv, Mh1, Mp, domAnimation } from '@/lib/motion';
+import { LazyMotion, Marticle, Mdiv, Mh1, Mp, domAnimation } from '@/lib/motion';
 import { Link, createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/')({
@@ -7,146 +7,176 @@ export const Route = createFileRoute('/')({
 
 function Landing() {
   return (
-    <>
-      <div className="grain" aria-hidden="true" />
-      <main className="relative z-10 min-h-screen">
-        {/* Top nav */}
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 md:px-12">
-          <span className="font-display text-xl italic">Eagles Hunt</span>
-          <div className="flex items-center gap-6 text-sm">
-            <Link to="/demo" className="link-underline">
-              Templates
-            </Link>
-            <Link to="/login" className="link-underline">
-              Log in
-            </Link>
+    <main className="relative min-h-screen overflow-hidden">
+      {/* Orbs */}
+      <div className="orb left-[-10%] top-[-10%] h-[600px] w-[600px] bg-[var(--violet)]" />
+      <div className="orb right-[-15%] top-[20%] h-[500px] w-[500px] bg-[var(--pink)]" />
+      <div className="orb bottom-[-20%] left-[20%] h-[700px] w-[700px] bg-[var(--cyan)]" />
+      <div className="noise" aria-hidden />
+
+      {/* Nav */}
+      <nav className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-12">
+        <span className="font-display text-2xl font-semibold gradient-text">Eagles Hunt</span>
+        <div className="flex items-center gap-4 text-sm">
+          <Link to="/demo" className="link-underline">
+            Templates
+          </Link>
+          <Link to="/login" className="link-underline">
+            Log in
+          </Link>
+          <Link to="/signup" className="btn-primary">
+            Get started →
+          </Link>
+        </div>
+      </nav>
+
+      <LazyMotion features={domAnimation}>
+        {/* Hero */}
+        <section className="relative z-10 mx-auto max-w-6xl px-6 pt-20 pb-32 md:px-12 md:pt-32">
+          <Mdiv
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-6 inline-flex"
+          >
+            <span className="chip" data-color="violet">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--violet)] animate-pulse" />
+              9,300+ jobs · 6,200 from Workday
+            </span>
+          </Mdiv>
+
+          <Mh1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.05 }}
+            className="font-display text-balance text-6xl font-semibold leading-[0.95] md:text-8xl"
+          >
+            Build a résumé.
+            <br />
+            <span className="gradient-text">Land the job.</span>
+          </Mh1>
+
+          <Mp
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mt-8 max-w-xl text-lg leading-relaxed text-[var(--text-2)]"
+          >
+            Upload your résumé. Browse 9,000+ live jobs from Greenhouse, Lever, and Workday.
+            Auto-fill applications with one click. All in one place.
+          </Mp>
+
+          <Mdiv
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
             <Link to="/signup" className="btn-primary">
-              Get started
+              Start free →
             </Link>
-          </div>
-        </nav>
+            <Link to="/demo" className="btn-ghost">
+              View templates
+            </Link>
+          </Mdiv>
+        </section>
 
-        {/* Hero — asymmetric editorial */}
-        <LazyMotion features={domAnimation}>
-          <section className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 pt-20 pb-32 md:grid-cols-12 md:px-12 md:pt-32">
-            <div className="md:col-span-1 md:pt-4">
-              <span className="section-mark hidden md:inline">§ I.</span>
-            </div>
+        {/* Bento feature grid */}
+        <section className="relative z-10 mx-auto max-w-6xl px-6 pb-32 md:px-12">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
+            {/* Big — Editor */}
+            <Marticle
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="glass card-hover relative overflow-hidden p-8 md:col-span-2 md:row-span-2"
+            >
+              <span className="chip" data-color="violet">
+                01 · Editor
+              </span>
+              <h3 className="font-display mt-6 text-4xl font-semibold leading-tight">
+                <span className="gradient-text">Live preview.</span> Auto-saving. Two templates.
+              </h3>
+              <p className="mt-4 max-w-md text-[var(--text-2)]">
+                Type into structured fields. The PDF preview updates as you write. Export when
+                you're done — what you see is exactly what's printed.
+              </p>
+              <div className="absolute right-[-40px] bottom-[-40px] h-64 w-64 rounded-full bg-gradient-to-br from-[var(--violet)] via-[var(--pink)] to-[var(--amber)] opacity-30 blur-3xl" />
+            </Marticle>
 
-            <div className="md:col-span-7">
-              <Mp
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.2, 0.6, 0.2, 1] }}
-                className="eyebrow mb-8"
-              >
-                The resume, reconsidered
-              </Mp>
+            <Marticle
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="glass card-hover p-6"
+            >
+              <span className="chip" data-color="cyan">
+                02 · Import
+              </span>
+              <h3 className="font-display mt-4 text-2xl font-semibold">PDF or DOCX.</h3>
+              <p className="mt-2 text-sm text-[var(--text-2)]">
+                We parse it into structured fields. You review and ship.
+              </p>
+            </Marticle>
 
-              <Mh1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.08, ease: [0.2, 0.6, 0.2, 1] }}
-                className="font-display text-balance text-5xl font-medium leading-[0.95] tracking-tight md:text-7xl lg:text-8xl"
-                style={{ fontVariationSettings: '"opsz" 96' }}
-              >
-                Write a résumé that{' '}
-                <em className="text-[var(--terracotta)]">reads like a person.</em>
-              </Mh1>
+            <Marticle
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="glass card-hover p-6"
+            >
+              <span className="chip" data-color="lime">
+                03 · Jobs
+              </span>
+              <h3 className="font-display mt-4 text-2xl font-semibold">9,000+ live.</h3>
+              <p className="mt-2 text-sm text-[var(--text-2)]">
+                Greenhouse, Lever, Workday — refreshed daily.
+              </p>
+            </Marticle>
 
-              <Mp
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.16, ease: [0.2, 0.6, 0.2, 1] }}
-                className="mt-10 max-w-xl text-lg leading-relaxed text-[var(--ink)]/80"
-              >
-                Upload a PDF. We parse it, you edit it, the typography sorts itself out. Two
-                templates that do the heavy lifting — and a PDF that prints the way it looked on
-                screen.
-              </Mp>
-
-              <Mdiv
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.24, ease: [0.2, 0.6, 0.2, 1] }}
-                className="mt-12 flex flex-wrap items-center gap-4"
-              >
-                <Link to="/signup" className="btn-primary">
-                  Start writing →
-                </Link>
-                <Link to="/demo" className="btn-ghost">
-                  See the templates
-                </Link>
-              </Mdiv>
-            </div>
-
-            <div className="md:col-span-4 md:pl-8">
-              <Mdiv
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.4 }}
-                className="border-l border-[var(--rule)] pl-6"
-              >
-                <p className="eyebrow mb-3">No. 01</p>
-                <p className="font-display text-2xl italic leading-snug">
-                  "The first algorithm intended to be carried out by a machine."
-                </p>
-                <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-                  — sample resume entry
-                </p>
-              </Mdiv>
-            </div>
-          </section>
-        </LazyMotion>
-
-        {/* Three columns — what it does */}
-        <section className="border-t border-[var(--rule)] bg-[var(--paper-2)]">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-px bg-[var(--rule)] px-0 md:grid-cols-3 md:px-0">
-            {[
-              {
-                num: '01',
-                title: 'Import',
-                body: 'Drop your existing PDF or DOCX. We pull out contact, experience, education, and skills automatically.',
-              },
-              {
-                num: '02',
-                title: 'Edit',
-                body: 'Type into structured fields. The preview updates as you write — what you see is exactly what gets printed.',
-              },
-              {
-                num: '03',
-                title: 'Export',
-                body: 'A polished PDF in either the Modern or Classic template. Letter-sized, ATS-friendly, ready to send.',
-              },
-            ].map((c) => (
-              <div key={c.num} className="bg-[var(--paper-2)] p-10 md:p-12">
-                <p className="font-mono-tab text-xs tracking-widest text-[var(--terracotta)]">
-                  {c.num}
-                </p>
-                <h3 className="mt-6 font-display text-3xl">{c.title}</h3>
-                <p className="mt-4 leading-relaxed text-[var(--ink)]/80">{c.body}</p>
+            <Marticle
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="glass card-hover p-6 md:col-span-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="chip" data-color="pink">
+                  04 · Auto-fill
+                </span>
+                <span className="chip" data-color="amber">
+                  Chrome extension
+                </span>
               </div>
-            ))}
+              <h3 className="font-display mt-4 text-2xl font-semibold">One click. Form filled.</h3>
+              <p className="mt-2 max-w-md text-sm text-[var(--text-2)]">
+                Open any application page on Greenhouse, Lever, or Workday — the extension fills
+                your contact info, work history, and links from your saved résumé.
+              </p>
+            </Marticle>
           </div>
         </section>
+      </LazyMotion>
 
-        {/* Closing CTA — quiet, confident */}
-        <section className="mx-auto max-w-3xl px-6 py-32 text-center md:px-12">
-          <p className="eyebrow mb-6">Ready when you are</p>
-          <h2 className="font-display text-balance text-4xl font-medium leading-tight md:text-5xl">
-            Your résumé deserves the same care <em>you put into the work.</em>
-          </h2>
-          <div className="mt-10">
-            <Link to="/signup" className="btn-primary">
-              Begin →
-            </Link>
-          </div>
-        </section>
+      {/* Closing CTA */}
+      <section className="relative z-10 mx-auto max-w-4xl px-6 pb-32 text-center md:px-12">
+        <h2 className="font-display text-balance text-5xl font-semibold leading-tight md:text-6xl">
+          Ready to apply <span className="gradient-text-cool">at speed?</span>
+        </h2>
+        <div className="mt-10 flex justify-center gap-4">
+          <Link to="/signup" className="btn-primary">
+            Sign up — free
+          </Link>
+        </div>
+      </section>
 
-        <footer className="border-t border-[var(--rule)] py-8 text-center font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-          Eagles Hunt · 2026 · Made with care
-        </footer>
-      </main>
-    </>
+      <footer className="relative z-10 border-t border-[var(--rule)] py-8 text-center font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
+        Eagles Hunt · 2026
+      </footer>
+    </main>
   );
 }

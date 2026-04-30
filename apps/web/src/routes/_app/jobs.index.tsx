@@ -7,10 +7,10 @@ export const Route = createFileRoute('/_app/jobs/')({
   component: JobsIndex,
 });
 
-const REMOTE_OPTIONS: { value: RemoteKind; label: string }[] = [
-  { value: 'remote', label: 'Remote' },
-  { value: 'hybrid', label: 'Hybrid' },
-  { value: 'on-site', label: 'On-site' },
+const REMOTE_OPTIONS: { value: RemoteKind; label: string; color: string }[] = [
+  { value: 'remote', label: 'Remote', color: 'lime' },
+  { value: 'hybrid', label: 'Hybrid', color: 'cyan' },
+  { value: 'on-site', label: 'On-site', color: 'amber' },
 ];
 
 const POSTED_OPTIONS: { value: number | undefined; label: string }[] = [
@@ -19,6 +19,19 @@ const POSTED_OPTIONS: { value: number | undefined; label: string }[] = [
   { value: 7, label: 'Past week' },
   { value: 30, label: 'Past month' },
 ];
+
+function remoteColor(kind: RemoteKind): string {
+  if (kind === 'remote') return 'lime';
+  if (kind === 'hybrid') return 'cyan';
+  return 'amber';
+}
+
+function statusColor(status: string): string {
+  if (status === 'saved') return 'cyan';
+  if (status === 'applied') return 'violet';
+  if (status === 'interview') return 'amber';
+  return 'pink';
+}
 
 function JobsIndex() {
   const [q, setQ] = useState('');
@@ -43,17 +56,17 @@ function JobsIndex() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-20">
       <div className="mb-12">
-        <p className="eyebrow mb-3">§ Jobs</p>
-        <h1 className="font-display text-balance text-5xl font-medium leading-tight md:text-6xl">
-          Open positions, <em className="text-[var(--terracotta)]">curated.</em>
+        <span className="chip" data-color="cyan">
+          § Jobs
+        </span>
+        <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
+          Open positions, <span className="gradient-text">curated.</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink)]/80">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-2)]">
           A hand-picked set of companies hiring right now. Search by role, company, or skill. Save
           anything that catches your eye — auto-fill is one click away.
         </p>
       </div>
-
-      <div className="rule-thin mb-8" />
 
       {/* Search bar */}
       <form
@@ -86,11 +99,8 @@ function JobsIndex() {
               type="button"
               key={opt.value}
               onClick={() => toggleRemote(opt.value)}
-              className={`border px-3 py-1 text-sm transition-colors ${
-                remoteFilters.includes(opt.value)
-                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]'
-                  : 'border-[var(--rule)] text-[var(--ink)] hover:border-[var(--ink)]'
-              }`}
+              className={remoteFilters.includes(opt.value) ? 'btn-primary' : 'chip'}
+              {...(!remoteFilters.includes(opt.value) ? { 'data-color': opt.color } : {})}
             >
               {opt.label}
             </button>
@@ -104,7 +114,8 @@ function JobsIndex() {
             onChange={(e) =>
               setPostedWithinDays(e.target.value ? Number(e.target.value) : undefined)
             }
-            className="border border-[var(--rule)] bg-transparent px-3 py-1 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+            className="field"
+            style={{ width: 'auto', padding: '0.375rem 0.75rem' }}
           >
             {POSTED_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value ?? ''}>
@@ -123,7 +134,7 @@ function JobsIndex() {
               setRemoteFilters([]);
               setPostedWithinDays(undefined);
             }}
-            className="link-underline text-sm text-[var(--muted)]"
+            className="link-underline text-sm text-[var(--text-2)]"
           >
             Reset
           </button>
@@ -131,12 +142,12 @@ function JobsIndex() {
       </div>
 
       {/* Results */}
-      {search.isLoading && <p className="font-mono-tab text-sm text-[var(--muted)]">Searching…</p>}
+      {search.isLoading && <p className="font-mono-tab text-sm text-[var(--text-3)]">Searching…</p>}
 
       {search.data && search.data.items.length === 0 && (
-        <div className="border border-[var(--rule)] bg-[var(--paper-2)] p-16 text-center">
-          <p className="font-display text-2xl italic">No results.</p>
-          <p className="mt-3 text-[var(--muted)]">
+        <div className="glass p-16 text-center">
+          <p className="font-display text-2xl font-semibold">No results.</p>
+          <p className="mt-3 text-[var(--text-2)]">
             Try a different search term or clear the filters.
           </p>
         </div>
@@ -147,18 +158,19 @@ function JobsIndex() {
           <p className="eyebrow mb-6">
             {search.data.items.length} result{search.data.items.length === 1 ? '' : 's'}
           </p>
-          <ul className="grid gap-px bg-[var(--rule)]">
+          <ul className="flex flex-col gap-3">
             {search.data.items.map((job, i) => (
-              <li
-                key={job.id}
-                className="bg-[var(--paper)] transition-colors hover:bg-[var(--paper-2)]"
-              >
-                <Link to="/jobs/$id" params={{ id: job.id }} className="block px-6 py-6 md:px-8">
+              <li key={job.id}>
+                <Link
+                  to="/jobs/$id"
+                  params={{ id: job.id }}
+                  className="glass card-hover block px-6 py-5 md:px-8"
+                >
                   <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--terracotta)]">
+                    <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
                       {String(i + 1).padStart(3, '0')}
                     </p>
-                    <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
+                    <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
                       {job.postedAt
                         ? new Date(job.postedAt).toLocaleDateString(undefined, {
                             month: 'short',
@@ -167,15 +179,19 @@ function JobsIndex() {
                         : '—'}
                     </p>
                   </div>
-                  <p className="mt-3 font-display text-2xl leading-snug">{job.title}</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--muted)]">
-                    <span className="font-medium text-[var(--ink)]">{job.company.name}</span>
-                    {job.location && <span>· {job.location}</span>}
-                    <span className="font-mono-tab text-xs uppercase tracking-widest">
-                      · {job.remoteKind}
+                  <p className="font-display mt-3 text-2xl font-semibold leading-snug">
+                    {job.title}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-[var(--text)]">{job.company.name}</span>
+                    {job.location && (
+                      <span className="text-sm text-[var(--text-2)]">· {job.location}</span>
+                    )}
+                    <span className="chip" data-color={remoteColor(job.remoteKind as RemoteKind)}>
+                      {job.remoteKind}
                     </span>
                     {job.userStatus && (
-                      <span className="ml-auto font-mono-tab text-xs uppercase tracking-widest text-[var(--terracotta)]">
+                      <span className="chip ml-auto" data-color={statusColor(job.userStatus)}>
                         ★ {job.userStatus}
                       </span>
                     )}

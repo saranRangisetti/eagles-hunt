@@ -15,12 +15,14 @@ function Dashboard() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
-      <div className="mb-12 flex items-end justify-between gap-8">
+    <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow mb-3">§ Library</p>
-          <h1 className="font-display text-balance text-5xl font-medium leading-tight md:text-6xl">
-            Your résumés.
+          <span className="chip" data-color="violet">
+            § Library
+          </span>
+          <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
+            Your <span className="gradient-text">résumés.</span>
           </h1>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -41,32 +43,35 @@ function Dashboard() {
         </div>
       </div>
 
-      <div className="rule-thin mb-8" />
-
-      {list.isLoading && <p className="font-mono-tab text-sm text-[var(--muted)]">Loading…</p>}
+      {list.isLoading && <p className="font-mono-tab text-sm text-[var(--text-3)]">Loading…</p>}
 
       {list.data && list.data.length === 0 && (
-        <div className="border border-[var(--rule)] bg-[var(--paper-2)] p-16 text-center">
-          <p className="font-display text-2xl italic">Empty page, fresh start.</p>
-          <p className="mt-3 text-[var(--muted)]">Begin a new résumé or import an existing PDF.</p>
+        <div className="glass p-16 text-center">
+          <p className="font-display text-3xl font-semibold">Empty page, fresh start.</p>
+          <p className="mt-3 text-[var(--text-2)]">
+            Create a new résumé or import an existing PDF.
+          </p>
         </div>
       )}
 
-      <ul className="grid gap-px bg-[var(--rule)] md:grid-cols-2">
+      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {list.data?.map((r, i) => (
-          <li key={r.id} className="bg-[var(--paper)] transition-colors hover:bg-[var(--paper-2)]">
-            <Link to="/editor/$id" params={{ id: r.id }} className="block p-8">
-              <div className="flex items-start justify-between gap-4">
-                <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--terracotta)]">
+          <li key={r.id}>
+            <Link to="/editor/$id" params={{ id: r.id }} className="glass card-hover block p-6">
+              <div className="flex items-start justify-between">
+                <span className="chip" data-color={r.template === 'modern' ? 'cyan' : 'amber'}>
+                  {r.template}
+                </span>
+                <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
                   {String(i + 1).padStart(2, '0')}
-                </p>
-                <p className="font-mono-tab text-xs uppercase tracking-widest text-[var(--muted)]">
-                  {r.template} · {new Date(r.updatedAt).toLocaleDateString()}
-                </p>
+                </span>
               </div>
-              <p className="mt-4 font-display text-3xl leading-snug">{r.title}</p>
+              <p className="font-display mt-6 text-2xl font-semibold leading-snug">{r.title}</p>
+              <p className="mt-2 font-mono-tab text-xs text-[var(--text-3)]">
+                Updated {new Date(r.updatedAt).toLocaleDateString()}
+              </p>
               {r.isDefault && (
-                <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--terracotta)]">
+                <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--violet-soft)]">
                   ★ Default
                 </p>
               )}

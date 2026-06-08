@@ -69,12 +69,12 @@ export function App() {
       <h1 className="font-display text-2xl leading-tight">Eagles Hunt</h1>
 
       {session === 'loading' && (
-        <p className="mt-4 text-sm text-[var(--muted)]">Checking session…</p>
+        <p className="mt-4 text-sm text-[var(--text-2)]">Checking session…</p>
       )}
 
       {session === null && (
         <div className="mt-4">
-          <p className="text-sm text-[var(--ink)]/80">
+          <p className="text-sm text-[var(--text-2)]">
             Sign in to Eagles Hunt to use the extension.
           </p>
           <a
@@ -96,10 +96,10 @@ export function App() {
           <ResumePicker onChange={setResumeId} />
 
           <div className="mt-5 border-t border-[var(--rule)] pt-4">
-            {!tabHost && <p className="text-xs text-[var(--muted)]">Detecting current tab…</p>}
+            {!tabHost && <p className="text-xs text-[var(--text-2)]">Detecting current tab…</p>}
 
             {tabHost && !isSupported && (
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--text-2)]">
                 This page isn't a supported job board.
                 <br />
                 Open a Greenhouse, Lever, or Workday application page.
@@ -120,11 +120,11 @@ export function App() {
 
                 {fill.status === 'done' && (
                   <div className="mt-3">
-                    <p className="text-sm text-[var(--ink)]">
+                    <p className="text-sm text-[var(--text)]">
                       Filled {fill.filled ?? 0} field{fill.filled === 1 ? '' : 's'}.
                     </p>
                     {fill.skipped && fill.skipped.length > 0 && (
-                      <ul className="mt-2 text-xs text-[var(--muted)]">
+                      <ul className="mt-2 text-xs text-[var(--text-2)]">
                         {fill.skipped.map((s) => (
                           <li key={s}>· {s}</li>
                         ))}
@@ -134,11 +134,11 @@ export function App() {
                 )}
 
                 {fill.status === 'error' && (
-                  <p className="mt-3 text-xs text-[var(--terracotta)]">{fill.error}</p>
+                  <p className="mt-3 text-xs text-[var(--gold-soft)]">{fill.error}</p>
                 )}
 
                 {fill.status === 'no-adapter' && (
-                  <p className="mt-3 text-xs text-[var(--muted)]">
+                  <p className="mt-3 text-xs text-[var(--text-2)]">
                     Couldn't reach the page — try refreshing it.
                   </p>
                 )}

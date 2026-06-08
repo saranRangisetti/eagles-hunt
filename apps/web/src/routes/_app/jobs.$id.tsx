@@ -14,19 +14,6 @@ const STATUS_OPTIONS: { value: UserJobStatus; label: string }[] = [
   { value: 'passed', label: 'Passed' },
 ];
 
-function remoteColor(kind: string): string {
-  if (kind === 'remote') return 'lime';
-  if (kind === 'hybrid') return 'cyan';
-  return 'amber';
-}
-
-function statusColor(status: string): string {
-  if (status === 'saved') return 'cyan';
-  if (status === 'applied') return 'violet';
-  if (status === 'interview') return 'amber';
-  return 'pink';
-}
-
 function JobDetail() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
@@ -95,20 +82,12 @@ function JobDetail() {
       <div className="glass p-8 md:p-10">
         <header className="mb-8">
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="chip" data-color="violet">
-              {job.source}
-            </span>
-            <span className="chip" data-color={remoteColor(job.remoteKind)}>
-              {job.remoteKind}
-            </span>
-            {currentStatus && (
-              <span className="chip" data-color={statusColor(currentStatus)}>
-                ★ {currentStatus}
-              </span>
-            )}
+            <span className="pill pill-gold">{job.source}</span>
+            <span className="pill">{job.remoteKind}</span>
+            {currentStatus && <span className="pill pill-gold">★ {currentStatus}</span>}
           </div>
           <p className="eyebrow mb-3">{job.company.name}</p>
-          <h1 className="font-display text-balance text-4xl font-semibold leading-tight gradient-text md:text-5xl">
+          <h1 className="font-display text-balance text-4xl font-semibold leading-tight text-gold-gradient md:text-5xl">
             {job.title}
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--text-2)]">
@@ -148,7 +127,7 @@ function JobDetail() {
                 type="button"
                 onClick={() => remove.mutate({ jobId: job.id })}
                 disabled={remove.isPending}
-                className="link-underline text-sm text-[var(--pink)]"
+                className="link-underline text-sm text-[var(--text-2)]"
               >
                 Remove
               </button>

@@ -149,7 +149,13 @@ export function Sidebar({ onClose }: Props) {
               type="button"
               onClick={onAutofill}
               disabled={!activeResume || filling}
-              className="w-full rounded-xl bg-[var(--color-primary)] px-4 py-3 font-semibold text-white shadow-sm transition-all hover:bg-[var(--color-primary-2)] disabled:opacity-50"
+              className="w-full rounded-xl px-4 py-3 font-semibold text-[#1a1a18] shadow-sm transition-all disabled:opacity-50"
+              style={{
+                background: 'linear-gradient(180deg, #c9a961, #a98c4a)',
+                boxShadow:
+                  '0 1px 0 rgba(255,255,255,0.2) inset, 0 8px 24px -8px rgba(201,169,97,0.4)',
+                transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
             >
               {filling ? 'Filling…' : 'Autofill'}
             </button>
@@ -240,7 +246,8 @@ function SignedOutState({ onClose }: { onClose: () => void }) {
         href="http://localhost:5173/login"
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary-2)]"
+        className="rounded-lg px-4 py-2 text-sm font-semibold text-[#1a1a18]"
+        style={{ background: 'linear-gradient(180deg, #c9a961, #a98c4a)' }}
       >
         Open Eagles Hunt →
       </a>

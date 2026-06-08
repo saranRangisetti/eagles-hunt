@@ -16,3 +16,7 @@ coverage/
 .supabase/
 playwright-report/
 test-results/
+
+# Local agent/tooling state
+.claude/
+.superpowers/

@@ -6,27 +6,28 @@ export const Route = createFileRoute('/_app/saved')({
   component: SavedJobs,
 });
 
-const COLUMNS: { status: UserJobStatus; title: string; description: string; color: string }[] = [
-  {
-    status: 'saved',
-    title: 'Saved',
-    description: 'Marked for later. Not applied yet.',
-    color: 'cyan',
-  },
-  {
-    status: 'applied',
-    title: 'Applied',
-    description: 'You sent the application.',
-    color: 'violet',
-  },
-  {
-    status: 'interview',
-    title: 'Interviewing',
-    description: 'In an active conversation.',
-    color: 'amber',
-  },
-  { status: 'passed', title: 'Passed', description: 'Decided not to pursue.', color: '' },
-];
+const COLUMNS: { status: UserJobStatus; title: string; description: string; highlight: boolean }[] =
+  [
+    {
+      status: 'saved',
+      title: 'Saved',
+      description: 'Marked for later. Not applied yet.',
+      highlight: true,
+    },
+    {
+      status: 'applied',
+      title: 'Applied',
+      description: 'You sent the application.',
+      highlight: true,
+    },
+    {
+      status: 'interview',
+      title: 'Interviewing',
+      description: 'In an active conversation.',
+      highlight: true,
+    },
+    { status: 'passed', title: 'Passed', description: 'Decided not to pursue.', highlight: false },
+  ];
 
 function SavedJobs() {
   const myJobs = trpc.job.myJobs.useQuery();
@@ -46,11 +47,9 @@ function SavedJobs() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
       <div className="mb-12">
-        <span className="chip" data-color="lime">
-          § Tracked
-        </span>
+        <span className="pill pill-gold">§ Tracked</span>
         <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
-          Your application <span className="gradient-text">desk.</span>
+          Your application <span className="text-gold-gradient">desk.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-2)]">
           Every role you've saved, applied to, or moved through. Update status from any job's detail
@@ -80,8 +79,8 @@ function SavedJobs() {
               <header className="glass mb-3 px-5 py-4">
                 <div className="flex items-baseline justify-between">
                   <h2 className="font-display text-xl font-semibold">{col.title}</h2>
-                  {col.color ? (
-                    <span className="chip" data-color={col.color}>
+                  {col.highlight ? (
+                    <span className="pill pill-gold">
                       {String(grouped[col.status].length).padStart(2, '0')}
                     </span>
                   ) : (

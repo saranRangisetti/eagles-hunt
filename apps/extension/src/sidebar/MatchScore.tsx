@@ -6,19 +6,18 @@ interface Props {
 
 export function MatchScore({ breakdown }: Props) {
   const { score, matchedSkills, missingSkills, yearsHint } = breakdown;
-  const color = score >= 75 ? 'bg-emerald-500' : score >= 50 ? 'bg-amber-500' : 'bg-rose-500';
-
   return (
     <div>
       <div className="flex items-center gap-2">
-        <span className="text-amber-500" aria-hidden>
+        <span className="text-[#c9a961]" aria-hidden>
           ★
         </span>
         <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--color-text-2)]">
           Match
         </span>
         <span
-          className={`ml-auto rounded-full ${color} px-2.5 py-0.5 text-xs font-bold text-white`}
+          className="ml-auto rounded-full px-2.5 py-0.5 text-xs font-bold text-[#1a1a18]"
+          style={{ background: 'linear-gradient(180deg, #c9a961, #a98c4a)' }}
         >
           {score}%
         </span>

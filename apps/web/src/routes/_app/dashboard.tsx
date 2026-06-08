@@ -18,11 +18,9 @@ function Dashboard() {
     <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <span className="chip" data-color="violet">
-            § Library
-          </span>
+          <span className="pill pill-gold">§ Library</span>
           <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
-            Your <span className="gradient-text">résumés.</span>
+            Your <span className="text-gold-gradient">résumés.</span>
           </h1>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -59,9 +57,7 @@ function Dashboard() {
           <li key={r.id}>
             <Link to="/editor/$id" params={{ id: r.id }} className="glass card-hover block p-6">
               <div className="flex items-start justify-between">
-                <span className="chip" data-color={r.template === 'modern' ? 'cyan' : 'amber'}>
-                  {r.template}
-                </span>
+                <span className="pill pill-gold">{r.template}</span>
                 <span className="font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -71,7 +67,7 @@ function Dashboard() {
                 Updated {new Date(r.updatedAt).toLocaleDateString()}
               </p>
               {r.isDefault && (
-                <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--violet-soft)]">
+                <p className="mt-3 font-mono-tab text-xs uppercase tracking-widest text-[var(--gold-soft)]">
                   ★ Default
                 </p>
               )}

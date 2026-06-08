@@ -43,11 +43,9 @@ function ImportPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-20 md:px-12">
-      <span className="chip" data-color="pink">
-        § Import
-      </span>
+      <span className="pill pill-gold">§ Import</span>
       <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight">
-        Bring your existing <span className="gradient-text">résumé.</span>
+        Bring your existing <span className="text-gold-gradient">résumé.</span>
       </h1>
       <p className="mt-6 max-w-lg text-lg leading-relaxed text-[var(--text-2)]">
         We'll parse your PDF or DOCX into structured fields. Anything we can't read, you'll fill in
@@ -57,12 +55,12 @@ function ImportPage() {
       <label
         className={`glass mt-12 flex h-64 cursor-pointer flex-col items-center justify-center transition-all ${
           dragOver
-            ? 'border-[var(--violet)] bg-[color-mix(in_oklab,var(--violet)_5%,var(--surface))]'
+            ? 'border-[var(--gold)] bg-[color-mix(in_oklab,var(--gold)_5%,var(--surface))]'
             : 'border-dashed'
         }`}
         style={
           dragOver
-            ? { borderColor: 'var(--violet)', borderWidth: '2px', borderStyle: 'solid' }
+            ? { borderColor: 'var(--gold)', borderWidth: '2px', borderStyle: 'solid' }
             : { borderStyle: 'dashed', borderWidth: '2px', borderColor: 'var(--rule)' }
         }
         onDragOver={(e) => {

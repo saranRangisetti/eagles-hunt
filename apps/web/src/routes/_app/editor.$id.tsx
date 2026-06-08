@@ -75,9 +75,7 @@ function EditorPage() {
         <div className="sticky top-0 z-10 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--bg-2)_90%,transparent)] px-8 py-5 backdrop-blur-md">
           <div className="flex items-center justify-between">
             <div>
-              <span className="chip" data-color="violet">
-                § Editing
-              </span>
+              <span className="pill pill-gold">§ Editing</span>
               <h2 className="font-display mt-2 text-2xl font-semibold">{query.data.title}</h2>
             </div>
             <div className="flex items-center gap-3">

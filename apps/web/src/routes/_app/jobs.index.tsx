@@ -7,10 +7,10 @@ export const Route = createFileRoute('/_app/jobs/')({
   component: JobsIndex,
 });
 
-const REMOTE_OPTIONS: { value: RemoteKind; label: string; color: string }[] = [
-  { value: 'remote', label: 'Remote', color: 'lime' },
-  { value: 'hybrid', label: 'Hybrid', color: 'cyan' },
-  { value: 'on-site', label: 'On-site', color: 'amber' },
+const REMOTE_OPTIONS: { value: RemoteKind; label: string }[] = [
+  { value: 'remote', label: 'Remote' },
+  { value: 'hybrid', label: 'Hybrid' },
+  { value: 'on-site', label: 'On-site' },
 ];
 
 const POSTED_OPTIONS: { value: number | undefined; label: string }[] = [
@@ -19,19 +19,6 @@ const POSTED_OPTIONS: { value: number | undefined; label: string }[] = [
   { value: 7, label: 'Past week' },
   { value: 30, label: 'Past month' },
 ];
-
-function remoteColor(kind: RemoteKind): string {
-  if (kind === 'remote') return 'lime';
-  if (kind === 'hybrid') return 'cyan';
-  return 'amber';
-}
-
-function statusColor(status: string): string {
-  if (status === 'saved') return 'cyan';
-  if (status === 'applied') return 'violet';
-  if (status === 'interview') return 'amber';
-  return 'pink';
-}
 
 function JobsIndex() {
   const [q, setQ] = useState('');
@@ -56,11 +43,9 @@ function JobsIndex() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-20">
       <div className="mb-12">
-        <span className="chip" data-color="cyan">
-          § Jobs
-        </span>
+        <span className="pill pill-gold">§ Jobs</span>
         <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight md:text-6xl">
-          Open positions, <span className="gradient-text">curated.</span>
+          Open positions, <span className="text-gold-gradient">curated.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-2)]">
           A hand-picked set of companies hiring right now. Search by role, company, or skill. Save
@@ -99,8 +84,7 @@ function JobsIndex() {
               type="button"
               key={opt.value}
               onClick={() => toggleRemote(opt.value)}
-              className={remoteFilters.includes(opt.value) ? 'btn-primary' : 'chip'}
-              {...(!remoteFilters.includes(opt.value) ? { 'data-color': opt.color } : {})}
+              className={remoteFilters.includes(opt.value) ? 'btn-primary' : 'pill'}
             >
               {opt.label}
             </button>
@@ -187,13 +171,9 @@ function JobsIndex() {
                     {job.location && (
                       <span className="text-sm text-[var(--text-2)]">· {job.location}</span>
                     )}
-                    <span className="chip" data-color={remoteColor(job.remoteKind as RemoteKind)}>
-                      {job.remoteKind}
-                    </span>
+                    <span className="pill">{job.remoteKind}</span>
                     {job.userStatus && (
-                      <span className="chip ml-auto" data-color={statusColor(job.userStatus)}>
-                        ★ {job.userStatus}
-                      </span>
+                      <span className="pill pill-gold ml-auto">★ {job.userStatus}</span>
                     )}
                   </div>
                 </Link>

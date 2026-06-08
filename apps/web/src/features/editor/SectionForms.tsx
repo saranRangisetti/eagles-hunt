@@ -72,7 +72,7 @@ function ExperienceSection({
         <legend className="font-display text-2xl font-semibold">Experience</legend>
         <button
           type="button"
-          className="link-underline text-sm text-[var(--violet-soft)]"
+          className="link-underline text-sm text-[var(--gold-soft)]"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -91,8 +91,8 @@ function ExperienceSection({
         {fields.map((f, i) => (
           <div
             key={f.id}
-            className="space-y-4 border-l-2 border-[var(--violet)] pl-4"
-            style={{ borderColor: 'color-mix(in oklab, var(--violet) 40%, transparent)' }}
+            className="space-y-4 border-l-2 pl-4"
+            style={{ borderColor: 'color-mix(in oklab, var(--gold) 40%, transparent)' }}
           >
             <div className="grid grid-cols-2 gap-6">
               <input className="field" placeholder="Title" {...register(`experience.${i}.title`)} />
@@ -119,7 +119,7 @@ function ExperienceSection({
             <BulletEditor index={i} setValue={setValue} watch={watch} />
             <button
               type="button"
-              className="text-sm text-[var(--pink)] link-underline"
+              className="text-sm text-[var(--text-2)] link-underline"
               onClick={() => remove(i)}
             >
               Remove role
@@ -185,7 +185,7 @@ function BulletEditor({
           />
           <button
             type="button"
-            className="text-[var(--pink)] hover:text-[var(--pink-soft)]"
+            className="text-[var(--text-3)] hover:text-[var(--text-2)]"
             onClick={() => removeBullet(j)}
           >
             ×
@@ -194,7 +194,7 @@ function BulletEditor({
       ))}
       <button
         type="button"
-        className="link-underline text-sm text-[var(--violet-soft)]"
+        className="link-underline text-sm text-[var(--gold-soft)]"
         onClick={addBullet}
       >
         + Bullet
@@ -217,7 +217,7 @@ function EducationSection({
         <legend className="font-display text-2xl font-semibold">Education</legend>
         <button
           type="button"
-          className="link-underline text-sm text-[var(--violet-soft)]"
+          className="link-underline text-sm text-[var(--gold-soft)]"
           onClick={() =>
             append({
               id: nanoid(10),
@@ -236,7 +236,7 @@ function EducationSection({
           <div
             key={f.id}
             className="space-y-4 border-l-2 pl-4"
-            style={{ borderColor: 'color-mix(in oklab, var(--cyan) 40%, transparent)' }}
+            style={{ borderColor: 'color-mix(in oklab, var(--gold) 40%, transparent)' }}
           >
             <div className="grid grid-cols-2 gap-6">
               <input
@@ -271,7 +271,7 @@ function EducationSection({
             </div>
             <button
               type="button"
-              className="text-sm text-[var(--pink)] link-underline"
+              className="text-sm text-[var(--text-2)] link-underline"
               onClick={() => remove(i)}
             >
               Remove
@@ -315,7 +315,7 @@ function SkillsSection({
         <legend className="font-display text-2xl font-semibold">Skills</legend>
         <button
           type="button"
-          className="link-underline text-sm text-[var(--violet-soft)]"
+          className="link-underline text-sm text-[var(--gold-soft)]"
           onClick={addSkill}
         >
           + Add skill
@@ -332,7 +332,7 @@ function SkillsSection({
             />
             <button
               type="button"
-              className="text-[var(--pink)] hover:text-[var(--pink-soft)]"
+              className="text-[var(--text-3)] hover:text-[var(--text-2)]"
               onClick={() => removeSkill(i)}
             >
               ×
@@ -358,7 +358,7 @@ function ProjectsSection({
         <legend className="font-display text-2xl font-semibold">Projects</legend>
         <button
           type="button"
-          className="link-underline text-sm text-[var(--violet-soft)]"
+          className="link-underline text-sm text-[var(--gold-soft)]"
           onClick={() => append({ id: nanoid(10), name: '', description: '', bullets: [] })}
         >
           + Add project
@@ -369,7 +369,7 @@ function ProjectsSection({
           <div
             key={f.id}
             className="space-y-4 border-l-2 pl-4"
-            style={{ borderColor: 'color-mix(in oklab, var(--lime) 40%, transparent)' }}
+            style={{ borderColor: 'color-mix(in oklab, var(--gold) 40%, transparent)' }}
           >
             <div className="grid grid-cols-2 gap-6">
               <input className="field" placeholder="Name" {...register(`projects.${i}.name`)} />
@@ -387,7 +387,7 @@ function ProjectsSection({
             />
             <button
               type="button"
-              className="text-sm text-[var(--pink)] link-underline"
+              className="text-sm text-[var(--text-2)] link-underline"
               onClick={() => remove(i)}
             >
               Remove
@@ -413,7 +413,7 @@ function CertificationsSection({
         <legend className="font-display text-2xl font-semibold">Certifications</legend>
         <button
           type="button"
-          className="link-underline text-sm text-[var(--violet-soft)]"
+          className="link-underline text-sm text-[var(--gold-soft)]"
           onClick={() => append({ id: nanoid(10), name: '', issuer: '', date: '2024-01' })}
         >
           + Add certification
@@ -435,7 +435,7 @@ function CertificationsSection({
             />
             <button
               type="button"
-              className="text-[var(--pink)] hover:text-[var(--pink-soft)] pb-2"
+              className="text-[var(--text-3)] hover:text-[var(--text-2)] pb-2"
               onClick={() => remove(i)}
             >
               ×

@@ -51,25 +51,22 @@ export function AuthForm({ mode, onSuccess }: Props) {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="orb left-[-15%] top-[-10%] h-[500px] w-[500px] bg-[var(--violet)]" />
-      <div className="orb right-[-10%] bottom-[-10%] h-[500px] w-[500px] bg-[var(--cyan)]" />
+      <div className="gold-orb" />
       <div className="noise" aria-hidden />
 
       <main className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col px-6 py-12">
-        <Link to="/" className="font-display text-xl font-semibold gradient-text">
+        <Link to="/" className="font-display text-xl font-semibold text-gold-gradient">
           Eagles Hunt
         </Link>
 
         <div className="my-auto">
-          <span className="chip" data-color={mode === 'login' ? 'cyan' : 'pink'}>
-            {mode === 'login' ? 'Welcome back' : 'New here'}
-          </span>
+          <span className="pill pill-gold">{mode === 'login' ? 'Welcome back' : 'New here'}</span>
           <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-[0.95]">
             {mode === 'login' ? (
               'Pick up where you left off.'
             ) : (
               <>
-                Let's <span className="gradient-text">begin.</span>
+                Let's <span className="text-gold-gradient">begin.</span>
               </>
             )}
           </h1>
@@ -81,7 +78,7 @@ export function AuthForm({ mode, onSuccess }: Props) {
               </label>
               <input id="auth-email" type="email" className="field" {...register('email')} />
               {errors.email && (
-                <p className="mt-2 text-sm text-[var(--pink)]">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-[var(--error)]">{errors.email.message}</p>
               )}
             </div>
             <div>
@@ -95,7 +92,7 @@ export function AuthForm({ mode, onSuccess }: Props) {
                 {...register('password')}
               />
               {errors.password && (
-                <p className="mt-2 text-sm text-[var(--pink)]">{errors.password.message}</p>
+                <p className="mt-2 text-sm text-[var(--error)]">{errors.password.message}</p>
               )}
             </div>
 

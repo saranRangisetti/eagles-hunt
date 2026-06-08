@@ -11,8 +11,11 @@ export function CompletionBar({ percent }: Props) {
       </div>
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-bg-2)]">
         <div
-          className="h-full bg-[var(--color-primary)] transition-all duration-500"
-          style={{ width: `${percent}%` }}
+          className="h-full transition-all duration-500"
+          style={{
+            width: `${percent}%`,
+            background: 'linear-gradient(to right, #c9a961, #a98c4a)',
+          }}
         />
       </div>
     </footer>

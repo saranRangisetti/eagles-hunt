@@ -85,7 +85,7 @@ export function ResumePickerModal({ resumes, activeId, onSelect, onClose }: Prop
                   onClick={() => setVersion('modern')}
                   className={`flex-1 rounded-md border px-3 py-1.5 text-xs ${
                     version === 'modern'
-                      ? 'border-[var(--color-primary)] font-semibold text-[var(--color-primary-2)]'
+                      ? 'border-[#c9a961] font-semibold text-[#1a1a18]'
                       : 'border-[var(--color-rule)]'
                   }`}
                 >
@@ -96,7 +96,7 @@ export function ResumePickerModal({ resumes, activeId, onSelect, onClose }: Prop
                   onClick={() => setVersion('classic')}
                   className={`flex-1 rounded-md border px-3 py-1.5 text-xs ${
                     version === 'classic'
-                      ? 'border-[var(--color-primary)] font-semibold text-[var(--color-primary-2)]'
+                      ? 'border-[#c9a961] font-semibold text-[#1a1a18]'
                       : 'border-[var(--color-rule)]'
                   }`}
                 >
@@ -130,7 +130,11 @@ export function ResumePickerModal({ resumes, activeId, onSelect, onClose }: Prop
             type="button"
             onClick={() => previewId && onSelect(previewId)}
             disabled={!previewId}
-            className="rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary-2)] disabled:opacity-50"
+            className="rounded-lg px-4 py-2 text-sm font-semibold text-[#1a1a18] disabled:opacity-50"
+            style={{
+              background: 'linear-gradient(180deg, #c9a961, #a98c4a)',
+              transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
+            }}
           >
             Continue
           </button>

@@ -18,7 +18,7 @@ function AppLayout() {
       <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--bg)_80%,transparent)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
           <div className="flex items-center gap-8">
-            <Link to="/dashboard" className="font-display text-lg font-semibold gradient-text">
+            <Link to="/dashboard" className="font-display text-lg font-semibold text-gold-gradient">
               Eagles Hunt
             </Link>
             <nav className="hidden items-center gap-6 text-sm md:flex">
@@ -26,7 +26,7 @@ function AppLayout() {
                 to="/dashboard"
                 className="link-underline"
                 activeProps={{
-                  style: { color: 'var(--violet-soft)', textDecorationColor: 'var(--violet)' },
+                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
                 }}
               >
                 Résumés
@@ -35,7 +35,7 @@ function AppLayout() {
                 to="/jobs"
                 className="link-underline"
                 activeProps={{
-                  style: { color: 'var(--cyan-soft)', textDecorationColor: 'var(--cyan)' },
+                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
                 }}
               >
                 Jobs
@@ -44,7 +44,7 @@ function AppLayout() {
                 to="/saved"
                 className="link-underline"
                 activeProps={{
-                  style: { color: 'var(--lime-soft)', textDecorationColor: 'var(--lime)' },
+                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
                 }}
               >
                 Saved

@@ -1,0 +1,157 @@
+/* ===========================================================================
+   Eagles Hunt — Design System tokens (Apple-style light UI)
+   Locked palette/type/shape. Reuse on every screen.
+   =========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap');
+
+:root{
+  /* Surfaces */
+  --bg:#FBFBFD;
+  --surface:#FFFFFF;
+  --surface-2:#F5F5F7;        /* subtle inset panels */
+
+  /* Text */
+  --text:#1D1D1F;
+  --text-2:#6E6E73;
+  --text-3:#86868B;
+
+  /* Lines */
+  --hairline:#E8E8ED;
+  --hairline-2:#D2D2D7;
+
+  /* Accent (Apple blue) */
+  --accent:#0071E3;
+  --accent-press:#0066CC;
+  --accent-tint:#EAF2FE;
+
+  /* Status (match scores only) */
+  --good:#1D8A4E;  --good-tint:#E8F6EE;
+  --warn:#C2620C;  --warn-tint:#FBEEDF;
+
+  /* Shape */
+  --r-sm:12px;
+  --r:18px;
+  --r-lg:24px;
+  --r-pill:980px;
+
+  /* Soft shadows */
+  --sh-sm:0 1px 2px rgba(20,20,30,.05), 0 1px 3px rgba(20,20,30,.04);
+  --sh:0 6px 24px -6px rgba(20,20,40,.10), 0 2px 6px rgba(20,20,40,.05);
+  --sh-lg:0 30px 70px -22px rgba(20,22,40,.20), 0 10px 24px -10px rgba(20,22,40,.10);
+
+  /* Layout */
+  --maxw:1120px;
+  --nav-h:52px;
+
+  --font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  margin:0;font-family:var(--font);background:var(--bg);color:var(--text);
+  font-size:17px;line-height:1.5;letter-spacing:-0.01em;
+}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---- Type scale ---------------------------------------------------------- */
+.display{font-size:clamp(46px,6.6vw,86px);line-height:1.03;letter-spacing:-0.035em;font-weight:600;margin:0}
+.h1{font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;margin:0}
+.h2{font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-0.025em;font-weight:600;margin:0}
+.h3{font-size:clamp(20px,1.6vw,24px);line-height:1.2;letter-spacing:-0.02em;font-weight:600;margin:0}
+.lead{font-size:clamp(19px,1.5vw,23px);line-height:1.45;letter-spacing:-0.015em;color:var(--text-2);font-weight:400;margin:0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--accent)}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.muted{color:var(--text-2)}
+
+/* ---- Layout helpers ------------------------------------------------------ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:clamp(64px,9vw,120px) 0}
+.center{text-align:center}
+.stack-sm{display:flex;flex-direction:column;gap:12px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;align-items:center;gap:12px}
+
+/* ---- Buttons ------------------------------------------------------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-0.01em;
+  border-radius:var(--r-pill);padding:12px 22px;cursor:pointer;border:1px solid transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(.5px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-press)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-ghost:hover{color:var(--accent-press)}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--hairline-2)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-sm{font-size:15px;padding:8px 16px}
+.btn-lg{font-size:19px;padding:15px 30px}
+.btn-link{color:var(--accent);font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.btn-link:hover{color:var(--accent-press)}
+.btn-link .arr{transition:transform .2s ease}
+.btn-link:hover .arr{transform:translateX(3px)}
+
+/* ---- Nav ----------------------------------------------------------------- */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);
+  background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hairline)}
+.nav-in{max-width:var(--maxw);margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:var(--text-2);transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-0.02em}
+.brand .mark{width:26px;height:26px;flex:none}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---- Logo mark ----------------------------------------------------------- */
+.mark{display:inline-block}
+
+/* ---- Generic card -------------------------------------------------------- */
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);box-shadow:var(--sh-sm)}
+
+/* ---- Score chips (green/orange only) ------------------------------------- */
+.score{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;white-space:nowrap;
+  padding:5px 11px;border-radius:var(--r-pill);font-variant-numeric:tabular-nums}
+.score.good{background:var(--good-tint);color:var(--good)}
+.score.warn{background:var(--warn-tint);color:var(--warn)}
+.score .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* ---- Browser frame for product mocks ------------------------------------- */
+.frame{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-lg);
+  box-shadow:var(--sh-lg);overflow:hidden}
+.frame-bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 16px;
+  border-bottom:1px solid var(--hairline);background:var(--surface)}
+.frame-bar .tl{display:flex;gap:7px}
+.frame-bar .tl i{width:11px;height:11px;border-radius:50%;background:var(--hairline-2)}
+.frame-bar .url{flex:1;display:flex;justify-content:center}
+.frame-bar .url span{font-size:12px;color:var(--text-3);background:var(--surface-2);white-space:nowrap;
+  padding:5px 14px;border-radius:var(--r-pill);font-family:var(--mono)}
+
+/* ---- Footer -------------------------------------------------------------- */
+.footer{border-top:1px solid var(--hairline);padding:56px 0 40px;color:var(--text-2);font-size:13px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.footer h4{font-size:13px;color:var(--text);margin:0 0 14px;font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.footer a:hover{color:var(--text)}
+.footer-base{display:flex;justify-content:space-between;align-items:center;margin-top:44px;
+  padding-top:24px;border-top:1px solid var(--hairline);font-size:12px;color:var(--text-3)}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ---- Entrance: one gentle staggered fade-up ------------------------------
+   Base state is VISIBLE so print / reduced-motion / no-JS / frozen-capture
+   always show content. The hidden start only applies once <html> gets the
+   .js-anim flag (added by inline script when motion is allowed).            */
+.rise{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  html.js-anim .rise{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  html.js-anim .d1{animation-delay:.05s}html.js-anim .d2{animation-delay:.13s}
+  html.js-anim .d3{animation-delay:.21s}html.js-anim .d4{animation-delay:.29s}
+  html.js-anim .d5{animation-delay:.37s}html.js-anim .d6{animation-delay:.45s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}

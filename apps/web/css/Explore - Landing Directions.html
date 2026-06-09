@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eagles Hunt — Landing, 3 directions</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+body{background:#F0F0F3}
+.page{max-width:1200px;margin:0 auto;padding:56px 28px 96px}
+
+/* intro */
+.intro{max-width:760px}
+.intro .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);background:var(--surface);
+  border:1px solid var(--hairline);border-radius:var(--r-pill);padding:6px 13px}
+.intro h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-0.03em;font-weight:600;margin:22px 0 0}
+.intro p{font-size:18px;line-height:1.55;color:var(--text-2);margin:18px 0 0;max-width:64ch}
+.intro p b{color:var(--text);font-weight:600}
+
+/* system legend */
+.legend{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin:36px 0 8px}
+.lc{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);box-shadow:var(--sh-sm);padding:20px}
+.lc h4{margin:0 0 14px;font-size:12px;font-family:var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;flex-direction:column;gap:6px;width:64px}
+.sw i{height:40px;border-radius:9px;border:1px solid rgba(0,0,0,.06)}
+.sw span{font-size:10px;color:var(--text-3);font-family:var(--mono)}
+.type-spec .big{font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1}
+.type-spec .row2{display:flex;align-items:baseline;gap:10px;margin-top:12px;color:var(--text-2)}
+.type-spec .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);font-size:20px}
+.shape-row{display:flex;gap:14px;align-items:center}
+.shape-row .box{width:60px;height:60px;border-radius:18px;background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--sh)}
+.shape-row .meta{font-size:13px;color:var(--text-2);line-height:1.5}
+@media(max-width:820px){.legend{grid-template-columns:1fr}}
+
+/* direction blocks */
+.dir{margin-top:56px}
+.dir-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px;flex-wrap:wrap}
+.dir-head .l .ix{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em}
+.dir-head .l h2{font-size:30px;letter-spacing:-0.025em;font-weight:600;margin:6px 0 0}
+.dir-head .l p{margin:8px 0 0;color:var(--text-2);max-width:62ch;font-size:16px}
+.dir-head .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dir-head .tags span{font-size:12px;color:var(--text-2);white-space:nowrap;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:5px 11px}
+.dir-head .open{flex:none}
+
+/* preview frame */
+.preview{background:var(--surface);border:1px solid var(--hairline-2);border-radius:16px;
+  box-shadow:var(--sh-lg);overflow:hidden}
+.pv-bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--hairline);background:#fff}
+.pv-bar .tl{display:flex;gap:7px}.pv-bar .tl i{width:11px;height:11px;border-radius:50%;background:var(--hairline-2)}
+.pv-bar .url{flex:1;display:flex;justify-content:center}
+.pv-bar .url span{font-size:12px;color:var(--text-3);background:var(--surface-2);white-space:nowrap;padding:5px 16px;border-radius:var(--r-pill);font-family:var(--mono)}
+.pv-bar .hint{font-size:12px;color:var(--text-3);white-space:nowrap}
+.pv-img{width:100%;height:auto;display:block;background:#fff;border-top:1px solid var(--hairline)}
+
+.foot-note{margin-top:64px;padding-top:28px;border-top:1px solid var(--hairline);color:var(--text-2);font-size:15px;max-width:70ch}
+.foot-note b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- INTRO / RATIONALE -->
+  <div class="intro">
+    <span class="tag">Eagles Hunt · Redesign</span>
+    <h1>Landing page — three directions on one system.</h1>
+    <p>Per the brief, I locked an <b>Apple-style light system</b> first and built the landing three ways on top of it. They all share the exact same tokens — off-white canvas, near-black ink, a single Apple-blue accent, soft shadows, hairline borders, Geist type, and one gentle fade-up on load. <b>Pick a direction (or mix elements)</b> and I'll reuse this system across every remaining screen.</p>
+    <p>Green and orange appear <b>only</b> on match scores — never as decoration. The product shots are live HTML mockups, so they double as a first look at the Dashboard, Editor, and Extension we'll design next.</p>
+  </div>
+
+  <!-- SYSTEM LEGEND -->
+  <div class="legend">
+    <div class="lc">
+      <h4>Palette</h4>
+      <div class="swatches">
+        <div class="sw"><i style="background:#FBFBFD"></i><span>#FBFBFD</span></div>
+        <div class="sw"><i style="background:#FFFFFF"></i><span>#FFFFFF</span></div>
+        <div class="sw"><i style="background:#1D1D1F"></i><span>#1D1D1F</span></div>
+        <div class="sw"><i style="background:#6E6E73"></i><span>#6E6E73</span></div>
+        <div class="sw"><i style="background:#E8E8ED"></i><span>#E8E8ED</span></div>
+        <div class="sw"><i style="background:#0071E3"></i><span>#0071E3</span></div>
+        <div class="sw"><i style="background:#1D8A4E"></i><span>match+</span></div>
+        <div class="sw"><i style="background:#C2620C"></i><span>match~</span></div>
+      </div>
+    </div>
+    <div class="lc type-spec">
+      <h4>Type · Geist</h4>
+      <div class="big">Land the job.</div>
+      <div class="row2"><span style="font-size:15px">Quiet body text, tight headlines,</span></div>
+      <div class="row2"><span style="font-size:15px">tabular figures →</span><span class="num">94%</span><span class="num">11 min</span></div>
+    </div>
+    <div class="lc">
+      <h4>Shape &amp; motion</h4>
+      <div class="shape-row">
+        <div class="box"></div>
+        <div class="meta">16–24px radii · 1px hairlines<br>very soft shadows<br>one staggered fade-up</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION A -->
+  <section class="dir">
+    <div class="dir-head">
+      <div class="l">
+        <div class="ix">Direction A</div>
+        <h2>Clarity</h2>
+        <p>By-the-book Apple. A centered hero, one confident product shot, and alternating feature rows. The safest, most familiar read — lets the whitespace and the screenshots do the talking.</p>
+        <div class="tags"><span>Centered hero</span><span>Restrained accent</span><span>Dashboard + editor mocks</span><span>Lowest risk</span></div>
+      </div>
+      <a class="btn btn-secondary btn-sm open" href="Landing A.html" target="_blank" rel="noopener">Open full page ↗</a>
+    </div>
+    <div class="preview">
+      <div class="pv-bar"><div class="tl"><i></i><i></i><i></i></div><div class="url"><span>eagleshunt.com — Direction A</span></div><span class="hint">hero preview</span></div>
+      <a href="Landing A.html" target="_blank" rel="noopener"><img class="pv-img" src="screens/hero-A.png" alt="Direction A — Clarity landing hero" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- DIRECTION B -->
+  <section class="dir">
+    <div class="dir-head">
+      <div class="l">
+        <div class="ix">Direction B</div>
+        <h2>Editorial</h2>
+        <p>Type-led and confident. An asymmetric hero with an oversized headline and a live match card, then a numbered, magazine-style “how it works” list and a templates rail. More personality, still calm.</p>
+        <div class="tags"><span>Asymmetric hero</span><span>Big type</span><span>Live match card</span><span>Numbered list</span></div>
+      </div>
+      <a class="btn btn-secondary btn-sm open" href="Landing B.html" target="_blank" rel="noopener">Open full page ↗</a>
+    </div>
+    <div class="preview">
+      <div class="pv-bar"><div class="tl"><i></i><i></i><i></i></div><div class="url"><span>eagleshunt.com — Direction B</span></div><span class="hint">hero preview</span></div>
+      <a href="Landing B.html" target="_blank" rel="noopener"><img class="pv-img" src="screens/hero-B.png" alt="Direction B — Editorial landing hero" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- DIRECTION C -->
+  <section class="dir">
+    <div class="dir-head">
+      <div class="l">
+        <div class="ix">Direction C</div>
+        <h2>Product-forward</h2>
+        <p>The most expressive. A split hero with a layered composition — editor, floating score card, extension popup — over a whisper of blue light, then an Apple-style bento grid that previews the whole product at a glance.</p>
+        <div class="tags"><span>Layered product</span><span>Subtle blue glow</span><span>Bento grid</span><span>Most “wow”</span></div>
+      </div>
+      <a class="btn btn-secondary btn-sm open" href="Landing C.html" target="_blank" rel="noopener">Open full page ↗</a>
+    </div>
+    <div class="preview">
+      <div class="pv-bar"><div class="tl"><i></i><i></i><i></i></div><div class="url"><span>eagleshunt.com — Direction C</span></div><span class="hint">hero preview</span></div>
+      <a href="Landing C.html" target="_blank" rel="noopener"><img class="pv-img" src="screens/hero-C.png" alt="Direction C — Product-forward landing hero" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <div class="foot-note">
+    <b>Next steps.</b> Tell me which direction to run with — or mix (e.g. “A's hero + C's bento”). Once you approve, I'll lock the system and design the rest in this order: Login/Signup → Dashboard → Résumé editor → Job board → Job detail → Saved → Import → Templates, then the extension (sidebar, résumé picker, popup). Still open from earlier: your <b>two decisions</b>, and whether to use real copy or keep these realistic placeholders.
+  </div>
+
+</div>
+</body>
+</html>

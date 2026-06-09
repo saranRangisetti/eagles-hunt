@@ -1,6 +1,5 @@
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/lib/theme';
 import { Link, Outlet, createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app')({
@@ -11,54 +10,52 @@ export const Route = createFileRoute('/_app')({
   component: AppLayout,
 });
 
+function Mark({ size = 26 }: { size?: number }) {
+  return (
+    <svg
+      viewBox="0 0 26 26"
+      fill="none"
+      role="img"
+      style={{ width: size, height: size, flex: 'none' }}
+    >
+      <title>Eagles Hunt</title>
+      <rect width="26" height="26" rx="8" fill="#1D1D1F" />
+      <path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff" />
+    </svg>
+  );
+}
+
 function AppLayout() {
   const user = useAuth((s) => s.user);
+  const activeStyle = { color: 'var(--text)', fontWeight: 600 };
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg)]">
-      <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--bg)_80%,transparent)] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-          <div className="flex items-center gap-8">
-            <Link to="/dashboard" className="font-display text-lg font-semibold text-gold-gradient">
+    <div className="flex min-h-screen flex-col" style={{ background: 'var(--bg)' }}>
+      <nav className="nav">
+        <div className="nav-in">
+          <div className="row" style={{ gap: 28 }}>
+            <Link to="/dashboard" className="brand">
+              <Mark />
               Eagles Hunt
             </Link>
-            <nav className="hidden items-center gap-6 text-sm md:flex">
-              <Link
-                to="/dashboard"
-                className="link-underline"
-                activeProps={{
-                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
-                }}
-              >
+            <div className="nav-links">
+              <Link to="/dashboard" activeProps={{ style: activeStyle }}>
                 Résumés
               </Link>
-              <Link
-                to="/jobs"
-                className="link-underline"
-                activeProps={{
-                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
-                }}
-              >
+              <Link to="/jobs" activeProps={{ style: activeStyle }}>
                 Jobs
               </Link>
-              <Link
-                to="/saved"
-                className="link-underline"
-                activeProps={{
-                  style: { color: 'var(--gold-soft)', textDecorationColor: 'var(--gold)' },
-                }}
-              >
+              <Link to="/saved" activeProps={{ style: activeStyle }}>
                 Saved
               </Link>
-            </nav>
+            </div>
           </div>
-          <div className="flex items-center gap-3 text-sm">
-            <ThemeToggle />
-            <span className="hidden font-mono-tab text-xs uppercase tracking-widest text-[var(--text-3)] md:inline">
+          <div className="row" style={{ gap: 16 }}>
+            <span className="hidden md:inline" style={{ fontSize: 13, color: 'var(--text-3)' }}>
               {user?.email}
             </span>
             <button
               type="button"
-              className="link-underline"
+              className="btn btn-secondary btn-sm"
               onClick={async () => {
                 await supabase.auth.signOut();
                 window.location.assign('/');
@@ -68,25 +65,10 @@ function AppLayout() {
             </button>
           </div>
         </div>
-      </header>
+      </nav>
       <main className="flex-1">
         <Outlet />
       </main>
     </div>
-  );
-}
-
-function ThemeToggle() {
-  const theme = useTheme((s) => s.theme);
-  const toggle = useTheme((s) => s.toggle);
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="rounded-full border border-[var(--rule)] bg-[var(--surface)] px-3 py-1.5 font-mono-tab text-xs uppercase tracking-widest text-[var(--text-2)] transition-colors hover:border-[var(--rule-strong)]"
-      aria-label="Toggle theme"
-    >
-      {theme === 'dark' ? '☾ Dark' : '☀ Light'}
-    </button>
   );
 }

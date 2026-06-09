@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eagles Hunt — Direction A: Clarity</title>
+<link rel="stylesheet" href="theme.css">
+<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('js-anim');</script>
+<style>
+/* ---- Direction A specifics ---- */
+.heroA{padding:clamp(64px,10vw,120px) 0 0;text-align:center}
+.heroA .display{max-width:14ch;margin:0 auto}
+.heroA .lead{max-width:46ch;margin:24px auto 0}
+.cta-row{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.note{margin-top:16px;font-size:13px;color:var(--text-3)}
+.hero-shot{max-width:1000px;margin:clamp(48px,7vw,90px) auto 0;padding:0 24px}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.feat.flip .feat-copy{order:2}
+.feat-copy{max-width:34ch}
+.feat-copy .h2{margin-bottom:16px}
+.feat + .feat{margin-top:clamp(72px,10vw,128px)}
+@media(max-width:820px){.feat,.feat.flip{grid-template-columns:1fr}.feat.flip .feat-copy{order:0}}
+
+/* works-on strip */
+.workson{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:var(--surface)}
+.workson-in{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);
+  flex-wrap:wrap;padding:34px 24px}
+.workson .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.workson .wm{font-weight:600;font-size:18px;color:var(--text-3);letter-spacing:-0.02em;opacity:.8}
+
+/* CTA band */
+.ctaband{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-lg);
+  box-shadow:var(--sh);text-align:center;padding:clamp(48px,7vw,88px) 24px}
+
+/* ---------- Dashboard mock ---------- */
+.app{font-size:14px;color:var(--text)}
+.app-top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--hairline)}
+.app-nav{display:flex;gap:6px;align-items:center}
+.app-nav .tab{font-size:13px;color:var(--text-2);padding:7px 13px;border-radius:8px}
+.app-nav .tab.on{color:var(--text);background:var(--surface-2);font-weight:500}
+.app-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#9ac2f5,#0071E3)}
+.app-body{padding:24px 22px 28px}
+.app-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.app-h .t{font-size:21px;font-weight:600;letter-spacing:-0.02em}
+.app-h .s{font-size:12px;color:var(--text-3)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res-card{border:1px solid var(--hairline);border-radius:14px;background:var(--surface);padding:14px;box-shadow:var(--sh-sm)}
+.res-thumb{height:96px;border-radius:9px;background:var(--surface-2);border:1px solid var(--hairline);
+  padding:12px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px;overflow:hidden}
+.res-thumb .ln{height:4px;border-radius:3px;background:var(--hairline-2)}
+.res-thumb .ln.title{width:52%;height:6px;background:var(--text-3)}
+.res-thumb .ln.s{width:80%}.res-thumb .ln.m{width:64%}.res-thumb .ln.l{width:90%}
+.res-card .rt{font-weight:600;font-size:14px;letter-spacing:-0.01em}
+.res-card .rr{font-size:12px;color:var(--text-3);margin-top:2px}
+.res-card .rf{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.res-card .upd{font-size:11px;color:var(--text-3)}
+.res-add{border:1px dashed var(--hairline-2);border-radius:14px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;color:var(--text-3);font-size:13px;min-height:200px;background:var(--surface)}
+.res-add .plus{width:34px;height:34px;border-radius:50%;background:var(--accent-tint);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:20px}
+@media(max-width:560px){.res-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- Editor mock ---------- */
+.ed{display:grid;grid-template-columns:1fr 1.05fr;min-height:340px}
+.ed-form{padding:22px;border-right:1px solid var(--hairline);display:flex;flex-direction:column;gap:16px}
+.ed-form .seg{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.field label{font-size:11px;color:var(--text-2);display:block;margin-bottom:5px}
+.field .inp{border:1px solid var(--hairline-2);border-radius:9px;padding:9px 11px;font-size:13px;background:var(--surface)}
+.field .inp.area{height:60px;color:var(--text-2);line-height:1.45}
+.field .inp.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.ed-prev{padding:22px;background:var(--surface-2);display:flex;flex-direction:column;gap:9px}
+.ed-paper{background:#fff;border:1px solid var(--hairline);border-radius:8px;box-shadow:var(--sh-sm);padding:18px;flex:1}
+.ed-paper .pn{font-weight:600;font-size:15px;letter-spacing:-0.01em}
+.ed-paper .pr{font-size:11px;color:var(--accent);margin-top:1px;font-weight:500}
+.ed-paper .pl{height:4px;border-radius:3px;background:var(--hairline);margin-top:9px}
+.ed-paper .hl{background:var(--accent-tint)}
+.ed-prev .pbar{display:flex;align-items:center;justify-content:space-between}
+
+/* ---------- Extension popup mock ---------- */
+.ext{max-width:340px;border:1px solid var(--hairline);border-radius:18px;box-shadow:var(--sh-lg);background:var(--surface);overflow:hidden}
+.ext-h{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid var(--hairline)}
+.ext-h .t{font-weight:600;font-size:14px}
+.ext-job{padding:14px 16px;border-bottom:1px solid var(--hairline)}
+.ext-job .r{font-weight:600;font-size:14px;letter-spacing:-0.01em}
+.ext-job .c{font-size:12px;color:var(--text-3)}
+.ext-body{padding:16px}
+.ext-body .pick{font-size:12px;color:var(--text-2);margin-bottom:10px}
+.ext-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--hairline);border-radius:11px;padding:10px 12px;margin-bottom:9px}
+.ext-opt.sel{border-color:var(--accent);background:var(--accent-tint)}
+.ext-opt .ri{width:26px;height:32px;border-radius:4px;background:var(--surface-2);border:1px solid var(--hairline);flex:none}
+.ext-opt .nm{font-size:13px;font-weight:500;flex:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#1D1D1F"/><path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff"/></svg>
+      Eagles Hunt
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#extension">Extension</a>
+      <a href="#templates">Templates</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="row" style="gap:18px">
+      <a href="#" style="font-size:14px;color:var(--text-2)">Sign in</a>
+      <a href="#" class="btn btn-primary btn-sm">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="heroA">
+  <div class="wrap">
+    <div class="eyebrow rise d1">Job hunting, handled</div>
+    <h1 class="display rise d2" style="margin-top:16px">Land the job.<br>Skip the busywork.</h1>
+    <p class="lead rise d3">Eagles Hunt tailors your résumé to every role, scores your match, and helps you apply in one click — right from the job page.</p>
+    <div class="cta-row rise d4">
+      <a href="#" class="btn btn-primary btn-lg">Get started — free</a>
+      <a href="#features" class="btn-link" style="font-size:18px">See how it works <span class="arr">→</span></a>
+    </div>
+    <div class="note rise d4">Free to start · No credit card · 4 résumés on the house</div>
+  </div>
+  <div class="hero-shot rise d5">
+    <div class="frame">
+      <div class="frame-bar"><div class="tl"><i></i><i></i><i></i></div><div class="url"><span>app.eagleshunt.com</span></div><div style="width:54px"></div></div>
+      <div class="app">
+        <div class="app-top">
+          <div class="row" style="gap:18px">
+            <span style="font-weight:600;letter-spacing:-0.02em">Eagles Hunt</span>
+            <div class="app-nav">
+              <span class="tab on">Résumés</span><span class="tab">Jobs</span><span class="tab">Saved</span><span class="tab">Templates</span>
+            </div>
+          </div>
+          <div class="row"><span style="font-size:13px;color:var(--text-2)">Match-ready: <b class="tnum">9</b></span><div class="app-av"></div></div>
+        </div>
+        <div class="app-body">
+          <div class="app-h"><div><div class="t">Your résumés</div><div class="s">12 versions · last edited 2h ago</div></div><span class="btn btn-primary btn-sm">New résumé</span></div>
+          <div class="res-grid">
+            <div class="res-card">
+              <div class="res-thumb"><div class="ln title"></div><div class="ln l"></div><div class="ln s"></div><div class="ln m"></div><div class="ln l"></div></div>
+              <div class="rt">Senior PM — Stripe</div><div class="rr">Product Manager</div>
+              <div class="rf"><span class="score good"><span class="dot"></span>94</span><span class="upd">2h ago</span></div>
+            </div>
+            <div class="res-card">
+              <div class="res-thumb"><div class="ln title"></div><div class="ln s"></div><div class="ln l"></div><div class="ln m"></div><div class="ln s"></div></div>
+              <div class="rt">Growth PM — Notion</div><div class="rr">Product Manager</div>
+              <div class="rf"><span class="score good"><span class="dot"></span>88</span><span class="upd">Yesterday</span></div>
+            </div>
+            <div class="res-card">
+              <div class="res-thumb"><div class="ln title"></div><div class="ln m"></div><div class="ln l"></div><div class="ln s"></div><div class="ln m"></div></div>
+              <div class="rt">Platform PM — Linear</div><div class="rr">Product Manager</div>
+              <div class="rf"><span class="score warn"><span class="dot"></span>71</span><span class="upd">3d ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="feat">
+      <div class="feat-copy">
+        <div class="kicker">Tailoring</div>
+        <h2 class="h2" style="margin-top:10px">One résumé in.<br>A perfect fit out.</h2>
+        <p class="lead">Paste a job description and Eagles Hunt rewrites your bullets to match — keeping every word true to your experience. Edit on the left, watch the preview update live on the right.</p>
+        <a href="#" class="btn-link" style="margin-top:22px;font-size:17px">Try the editor <span class="arr">→</span></a>
+      </div>
+      <div class="frame">
+        <div class="frame-bar"><div class="tl"><i></i><i></i><i></i></div><div class="url"><span>résumé editor</span></div><div style="width:54px"></div></div>
+        <div class="ed">
+          <div class="ed-form">
+            <span class="seg">Experience · bullet 2</span>
+            <div class="field"><label>Role</label><div class="inp">Product Manager, Growth</div></div>
+            <div class="field"><label>Tailored to: Senior PM — Stripe</label><div class="inp area focus">Led a 6-person squad to ship a billing migration that lifted activation 23% and cut churn for 40k merchants.</div></div>
+            <div class="row" style="gap:8px"><span class="score good"><span class="dot"></span>+12 match</span><span style="font-size:12px;color:var(--text-3)">Keywords added: billing, activation</span></div>
+          </div>
+          <div class="ed-prev">
+            <div class="pbar"><span class="seg">Live preview</span><span class="score good"><span class="dot"></span>94</span></div>
+            <div class="ed-paper">
+              <div class="pn">Jordan Avery</div><div class="pr">Senior Product Manager</div>
+              <div class="pl" style="width:80%;margin-top:14px"></div>
+              <div class="pl" style="width:95%"></div>
+              <div class="pl hl" style="width:88%"></div>
+              <div class="pl hl" style="width:72%"></div>
+              <div class="pl" style="width:90%;margin-top:14px"></div>
+              <div class="pl" style="width:60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip">
+      <div class="feat-copy">
+        <div class="kicker">Match scores</div>
+        <h2 class="h2" style="margin-top:10px">Know your odds<br>before you apply.</h2>
+        <p class="lead">Every résumé gets a live match score against the role — green means go, orange means there's a gap worth closing. Spend your energy on the applications that count.</p>
+        <a href="#" class="btn-link" style="margin-top:22px;font-size:17px">See scoring <span class="arr">→</span></a>
+      </div>
+      <div class="card" style="padding:28px">
+        <div class="row" style="justify-content:space-between;margin-bottom:18px">
+          <div><div style="font-weight:600;letter-spacing:-0.01em">Senior PM — Stripe</div><div style="font-size:13px;color:var(--text-3)">Remote · Posted 2 days ago</div></div>
+          <span class="score good" style="font-size:16px;padding:7px 14px"><span class="dot"></span>94</span>
+        </div>
+        <div class="stack-sm" style="gap:10px">
+          <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:14px">Skills overlap</span><span class="tnum" style="font-weight:600">17 / 18</span></div>
+          <div style="height:1px;background:var(--hairline)"></div>
+          <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:14px">Keyword coverage</span><span class="tnum" style="font-weight:600">96%</span></div>
+          <div style="height:1px;background:var(--hairline)"></div>
+          <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:14px">Seniority fit</span><span class="score good" style="font-size:13px"><span class="dot"></span>Strong</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat" id="extension">
+      <div class="feat-copy">
+        <div class="kicker">Browser extension</div>
+        <h2 class="h2" style="margin-top:10px">Apply anywhere,<br>without retyping.</h2>
+        <p class="lead">On LinkedIn, Indeed or any careers page, open Eagles Hunt in the sidebar, pick the right résumé, and autofill the application. No copy-paste, no tab juggling.</p>
+        <a href="#" class="btn-link" style="margin-top:22px;font-size:17px">Add to browser <span class="arr">→</span></a>
+      </div>
+      <div style="display:flex;justify-content:center">
+        <div class="ext">
+          <div class="ext-h">
+            <svg class="mark" viewBox="0 0 26 26" fill="none" style="width:22px;height:22px"><rect width="26" height="26" rx="8" fill="#1D1D1F"/><path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff"/></svg>
+            <span class="t">Eagles Hunt</span><span class="score good" style="margin-left:auto"><span class="dot"></span>Ready</span>
+          </div>
+          <div class="ext-job"><div class="r">Senior Product Manager</div><div class="c">Stripe · linkedin.com/jobs</div></div>
+          <div class="ext-body">
+            <div class="pick">Choose a résumé to apply with</div>
+            <div class="ext-opt sel"><div class="ri"></div><span class="nm">Senior PM — Stripe</span><span class="score good"><span class="dot"></span>94</span></div>
+            <div class="ext-opt"><div class="ri"></div><span class="nm">Growth PM — general</span><span class="score warn"><span class="dot"></span>76</span></div>
+            <a href="#" class="btn btn-primary" style="width:100%;margin-top:6px">Autofill application</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS ON -->
+<section class="workson">
+  <div class="workson-in">
+    <span class="lbl">Works on</span>
+    <span class="wm">LinkedIn</span><span class="wm">Indeed</span><span class="wm">Greenhouse</span><span class="wm">Lever</span><span class="wm">Workday</span><span class="wm">Ashby</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="ctaband">
+      <h2 class="h1">Your next role is out there.</h2>
+      <p class="lead" style="max-width:42ch;margin:18px auto 0">Start with four tailored résumés, free. Upgrade only when you're landing interviews.</p>
+      <div class="cta-row"><a href="#" class="btn btn-primary btn-lg">Get started — free</a><a href="#" class="btn btn-secondary btn-lg">Book a demo</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#" style="font-size:16px">
+          <svg class="mark" viewBox="0 0 26 26" fill="none" style="width:22px;height:22px"><rect width="26" height="26" rx="8" fill="#1D1D1F"/><path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff"/></svg>
+          Eagles Hunt
+        </a>
+        <p style="margin:14px 0 0;max-width:30ch">Tailored résumés, honest match scores, and one-click applications.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#">Résumé editor</a></li><li><a href="#">Job board</a></li><li><a href="#">Match scores</a></li><li><a href="#">Templates</a></li></ul></div>
+      <div><h4>Extension</h4><ul><li><a href="#">Chrome</a></li><li><a href="#">Edge</a></li><li><a href="#">Firefox</a></li><li><a href="#">Safari</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>© 2026 Eagles Hunt</span><span>Made for people who'd rather be interviewing.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

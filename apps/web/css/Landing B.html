@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eagles Hunt — Direction B: Editorial</title>
+<link rel="stylesheet" href="theme.css">
+<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('js-anim');</script>
+<style>
+/* ---- Direction B specifics ---- */
+.heroB{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.heroB-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.heroB h1{font-size:clamp(48px,7.2vw,104px);line-height:.96;letter-spacing:-0.045em;font-weight:600;margin:0}
+.heroB h1 .ink{color:var(--accent)}
+.heroB .lead{max-width:42ch;margin:28px 0 0}
+.heroB .cta-row{display:flex;gap:16px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.heroB .meta{display:flex;gap:26px;margin-top:40px;padding-top:26px;border-top:1px solid var(--hairline)}
+.heroB .meta .n{font-size:26px;font-weight:600;letter-spacing:-0.03em}
+.heroB .meta .l{font-size:13px;color:var(--text-2);margin-top:2px}
+@media(max-width:860px){.heroB-grid{grid-template-columns:1fr}}
+
+/* match card stack */
+.stack-wrap{position:relative;padding:10px}
+.match-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-lg);box-shadow:var(--sh-lg);padding:24px}
+.match-card .mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.match-card .role{font-size:19px;font-weight:600;letter-spacing:-0.02em}
+.match-card .co{font-size:13px;color:var(--text-3);margin-top:2px}
+.bigscore{font-size:54px;font-weight:600;letter-spacing:-0.04em;line-height:1;color:var(--good);font-variant-numeric:tabular-nums}
+.bigscore .pct{font-size:22px;vertical-align:super}
+.mc-bars{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.mc-bar .r{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;font-size:13px;margin-bottom:7px}
+.mc-bar .r .v{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.track{height:7px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:var(--good)}
+.track i.warn{background:var(--warn)}
+.mc-foot{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hairline);font-size:13px;color:var(--text-2)}
+.float{position:absolute;left:-28px;bottom:-26px;background:var(--surface);border:1px solid var(--hairline);
+  border-radius:16px;box-shadow:var(--sh-lg);padding:13px 16px;display:flex;align-items:center;gap:12px}
+.float .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#9ac2f5,#0071E3);flex:none}
+.float .ft{font-size:13px;font-weight:600}.float .fs{font-size:12px;color:var(--text-3)}
+@media(max-width:520px){.float{display:none}}
+
+/* numbered editorial list */
+.elist{border-top:1px solid var(--hairline)}
+.erow{display:grid;grid-template-columns:120px 1fr auto;gap:clamp(20px,4vw,56px);align-items:start;
+  padding:clamp(28px,4vw,46px) 0;border-bottom:1px solid var(--hairline)}
+.erow .num{font-family:var(--mono);font-size:14px;color:var(--text-3);padding-top:8px;letter-spacing:.05em}
+.erow h3{font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-0.03em;font-weight:600;margin:0}
+.erow p{margin:14px 0 0;color:var(--text-2);max-width:48ch;font-size:17px}
+.erow .side{font-size:14px;color:var(--accent);font-weight:500;white-space:nowrap;padding-top:10px}
+@media(max-width:760px){.erow{grid-template-columns:1fr}.erow .side{display:none}}
+
+/* templates rail */
+.rail{display:flex;gap:18px;overflow-x:auto;padding:8px 24px 24px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{height:0}
+.tpl{flex:none;width:220px;scroll-snap-align:start}
+.tpl-paper{height:290px;border:1px solid var(--hairline);border-radius:14px;background:#fff;box-shadow:var(--sh);
+  padding:18px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.tpl-paper .tn{font-weight:600;font-size:13px;letter-spacing:-0.01em;white-space:nowrap}
+.tpl-paper .tr{font-size:9px;color:var(--accent);font-weight:500;margin-bottom:6px;white-space:nowrap}
+.tpl-paper .pl{height:4px;border-radius:3px;background:var(--hairline)}
+.tpl-paper.serif .tn{font-family:Georgia,serif}
+.tpl-paper.center{align-items:center;text-align:center}
+.tpl-paper.center .pl{width:80%}
+.tpl-paper.bar{padding:0}
+.tpl-paper.bar .barside{height:100%;display:grid;grid-template-columns:64px 1fr}
+.tpl-paper.bar .barside .l{background:var(--accent);}
+.tpl-paper.bar .barside .r{padding:16px;display:flex;flex-direction:column;gap:7px}
+.tpl-cap{margin-top:12px;font-size:13px}
+.tpl-cap .c{color:var(--text-3);font-size:12px;margin-top:1px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#1D1D1F"/><path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff"/></svg>
+      Eagles Hunt
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#templates">Templates</a>
+      <a href="#extension">Extension</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="row" style="gap:18px">
+      <a href="#" style="font-size:14px;color:var(--text-2)">Sign in</a>
+      <a href="#" class="btn btn-primary btn-sm">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="heroB">
+  <div class="wrap">
+    <div class="heroB-grid">
+      <div>
+        <div class="eyebrow rise d1">For people who'd rather be interviewing</div>
+        <h1 class="rise d2" style="margin-top:18px">Hunt smarter,<br>not <span class="ink">harder.</span></h1>
+        <p class="lead rise d3">Stop rewriting the same résumé twenty times. Eagles Hunt tailors each version to the role, tells you exactly where you stand, and files the application for you.</p>
+        <div class="cta-row rise d4">
+          <a href="#" class="btn btn-primary btn-lg">Start hunting — free</a>
+          <a href="#how" class="btn btn-secondary btn-lg">How it works</a>
+        </div>
+        <div class="meta rise d5">
+          <div><div class="n tnum">3.4×</div><div class="l">more interviews</div></div>
+          <div><div class="n tnum">11 min</div><div class="l">to a tailored résumé</div></div>
+          <div><div class="n tnum">40k+</div><div class="l">applications sent</div></div>
+        </div>
+      </div>
+      <div class="stack-wrap rise d4">
+        <div class="match-card">
+          <div class="mc-top">
+            <div><div class="role">Senior Product Manager</div><div class="co">Stripe · Remote (US)</div></div>
+            <div class="bigscore">94<span class="pct">%</span></div>
+          </div>
+          <div class="mc-bars">
+            <div class="mc-bar"><div class="r"><span class="muted">Skills overlap</span><span class="v">17 / 18</span></div><div class="track"><i style="width:94%"></i></div></div>
+            <div class="mc-bar"><div class="r"><span class="muted">Keyword coverage</span><span class="v">96%</span></div><div class="track"><i style="width:96%"></i></div></div>
+            <div class="mc-bar"><div class="r"><span class="muted">Seniority fit</span><span class="v">Strong</span></div><div class="track"><i style="width:90%"></i></div></div>
+            <div class="mc-bar"><div class="r"><span class="muted">Years of experience</span><span class="v">Close</span></div><div class="track"><i class="warn" style="width:72%"></i></div></div>
+          </div>
+          <div class="mc-foot"><span class="score good"><span class="dot"></span>Ready to apply</span><span>· tailored from “Growth PM” base</span></div>
+        </div>
+        <div class="float">
+          <div class="av"></div>
+          <div><div class="ft">+12 points</div><div class="fs">after tailoring 3 bullets</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOW IT WORKS — editorial numbered list -->
+<section class="section" id="how" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="kicker rise" style="margin-bottom:14px">How it works</div>
+    <h2 class="h1 rise" style="max-width:16ch;margin-bottom:34px">Four quiet steps between you and the offer.</h2>
+    <div class="elist">
+      <div class="erow rise">
+        <div class="num">01</div>
+        <div><h3>Bring your résumé in.</h3><p>Import a PDF, paste your LinkedIn, or start from a template. We parse it into clean, editable sections — no reformatting hell.</p></div>
+        <div class="side">Drag &amp; drop →</div>
+      </div>
+      <div class="erow rise">
+        <div class="num">02</div>
+        <div><h3>Drop in the job.</h3><p>Paste a job link or description. Eagles Hunt reads the role and shows your match score the moment it lands.</p></div>
+        <div class="side">Live score</div>
+      </div>
+      <div class="erow rise">
+        <div class="num">03</div>
+        <div><h3>Tailor in one pass.</h3><p>Accept suggested rewrites bullet by bullet. Every edit moves the score — and stays honest to your real experience.</p></div>
+        <div class="side">+12 avg. lift</div>
+      </div>
+      <div class="erow rise">
+        <div class="num">04</div>
+        <div><h3>Apply without leaving the page.</h3><p>Open the extension on any job board, pick the right version, and autofill. The hunt keeps moving.</p></div>
+        <div class="side">Chrome · Edge · Firefox</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="section" id="templates" style="background:var(--surface);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)">
+  <div class="wrap" style="margin-bottom:8px">
+    <div class="kicker">Templates</div>
+    <h2 class="h2" style="margin-top:10px;max-width:20ch">ATS-friendly, recruiter-approved, quietly good-looking.</h2>
+  </div>
+  <div class="rail">
+    <div class="tpl">
+      <div class="tpl-paper"><div class="tn">Jordan Avery</div><div class="tr">Product Manager</div><div class="pl" style="width:90%"></div><div class="pl" style="width:70%"></div><div class="pl" style="width:84%;margin-top:8px"></div><div class="pl" style="width:60%"></div><div class="pl" style="width:78%;margin-top:8px"></div><div class="pl" style="width:88%"></div></div>
+      <div class="tpl-cap"><b>Classic</b><div class="c">The safe default</div></div>
+    </div>
+    <div class="tpl">
+      <div class="tpl-paper serif"><div class="tn">Jordan Avery</div><div class="tr">Product Manager</div><div class="pl" style="width:88%"></div><div class="pl" style="width:66%"></div><div class="pl" style="width:80%;margin-top:8px"></div><div class="pl" style="width:72%"></div><div class="pl" style="width:90%;margin-top:8px"></div></div>
+      <div class="tpl-cap"><b>Editorial</b><div class="c">Serif headings</div></div>
+    </div>
+    <div class="tpl">
+      <div class="tpl-paper center"><div class="tn">Jordan Avery</div><div class="tr">Product Manager</div><div class="pl"></div><div class="pl" style="width:70%"></div><div class="pl" style="margin-top:8px"></div><div class="pl" style="width:64%"></div></div>
+      <div class="tpl-cap"><b>Centered</b><div class="c">Modern &amp; minimal</div></div>
+    </div>
+    <div class="tpl">
+      <div class="tpl-paper bar"><div class="barside"><div class="l"></div><div class="r"><div class="tn">Jordan Avery</div><div class="tr">Product Manager</div><div class="pl" style="width:86%"></div><div class="pl" style="width:64%"></div><div class="pl" style="width:80%;margin-top:8px"></div></div></div></div>
+      <div class="tpl-cap"><b>Sidebar</b><div class="c">Skills up front</div></div>
+    </div>
+    <div class="tpl">
+      <div class="tpl-paper"><div class="tn">Jordan Avery</div><div class="tr">Product Manager</div><div class="pl" style="width:92%"></div><div class="pl" style="width:74%"></div><div class="pl" style="width:84%;margin-top:8px"></div><div class="pl" style="width:68%"></div><div class="pl" style="width:80%;margin-top:8px"></div><div class="pl" style="width:90%"></div></div>
+      <div class="tpl-cap"><b>Compact</b><div class="c">Two pages → one</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTENSION teaser -->
+<section class="section" id="extension">
+  <div class="wrap heroB-grid" style="align-items:center">
+    <div>
+      <div class="kicker rise" style="margin-bottom:12px">The extension</div>
+      <h2 class="h1 rise" style="max-width:14ch">Right there on the job page.</h2>
+      <p class="lead rise" style="margin-top:22px;max-width:40ch">A calm sidebar that follows you across LinkedIn, Indeed and any careers site. See the match, pick a résumé, autofill — then move to the next one.</p>
+      <a href="#" class="btn btn-primary btn-lg rise" style="margin-top:30px">Add to browser</a>
+    </div>
+    <div class="rise" style="display:flex;justify-content:center">
+      <div class="match-card" style="max-width:360px;width:100%">
+        <div class="mc-top">
+          <div><div class="co" style="margin:0 0 4px">linkedin.com/jobs</div><div class="role" style="font-size:17px">Staff PM, Payments</div></div>
+          <span class="score good"><span class="dot"></span>89</span>
+        </div>
+        <div style="margin-top:18px;font-size:12px;color:var(--text-2)">Apply with</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--accent);background:var(--accent-tint);border-radius:11px;padding:10px 12px"><div style="width:26px;height:32px;border-radius:4px;background:#fff;border:1px solid var(--hairline)"></div><span style="font-size:13px;font-weight:500;flex:1">Payments PM — tailored</span><span class="score good"><span class="dot"></span>89</span></div>
+          <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--hairline);border-radius:11px;padding:10px 12px"><div style="width:26px;height:32px;border-radius:4px;background:var(--surface-2);border:1px solid var(--hairline)"></div><span style="font-size:13px;font-weight:500;flex:1">PM — general</span><span class="score warn"><span class="dot"></span>74</span></div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;margin-top:16px">Autofill application</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div style="text-align:center;border-top:1px solid var(--hairline);padding-top:clamp(56px,8vw,96px)">
+      <h2 class="display" style="font-size:clamp(40px,5.5vw,76px);max-width:18ch;margin:0 auto">The job won't tailor itself.</h2>
+      <div class="cta-row" style="justify-content:center;margin-top:32px"><a href="#" class="btn btn-primary btn-lg">Start hunting — free</a><a href="#" class="btn-link" style="font-size:18px">Talk to us <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#" style="font-size:16px">
+          <svg class="mark" viewBox="0 0 26 26" fill="none" style="width:22px;height:22px"><rect width="26" height="26" rx="8" fill="#1D1D1F"/><path d="M13 7.2 L19.2 18.4 L13 15 L6.8 18.4 Z" fill="#fff"/></svg>
+          Eagles Hunt
+        </a>
+        <p style="margin:14px 0 0;max-width:30ch">Tailored résumés, honest match scores, and one-click applications.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#">Résumé editor</a></li><li><a href="#">Job board</a></li><li><a href="#">Match scores</a></li><li><a href="#">Templates</a></li></ul></div>
+      <div><h4>Extension</h4><ul><li><a href="#">Chrome</a></li><li><a href="#">Edge</a></li><li><a href="#">Firefox</a></li><li><a href="#">Safari</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>© 2026 Eagles Hunt</span><span>Made for people who'd rather be interviewing.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
